@@ -1,0 +1,491 @@
+/* ========================================
+   Base styles — mobile first
+   ======================================== */
+
+:root {
+    --color-primary: #234f3f;
+    --color-primary-dark: #17382d;
+    --color-accent: #e9b44c;
+    --color-background: #ffffff;
+    --color-surface: #f2f6f3;
+    --color-text: #25302b;
+    --color-text-light: #ffffff;
+    --color-border: #cfdbd4;
+    --shadow-card: 0 0.4rem 1.25rem rgb(23 56 45 / 12%);
+    --radius-small: 0.4rem;
+    --radius-large: 1rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 0.2rem solid var(--color-accent);
+    outline-offset: 0.2rem;
+}
+
+section {
+    scroll-margin-top: 2rem;
+}
+
+/* Hidden until focused by a keyboard user */
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-light);
+    background-color: var(--color-primary-dark);
+    border-radius: var(--radius-small);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ========================================
+   Header and navigation
+   ======================================== */
+
+.site-header {
+    color: var(--color-text-light);
+    background-color: var(--color-primary);
+}
+
+.site-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1rem;
+}
+
+.site-nav__brand {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--color-text-light);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav__logo {
+    color: var(--color-accent);
+}
+
+.site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav__link {
+    color: var(--color-text-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.35rem;
+}
+
+/* ========================================
+   Hero
+   ======================================== */
+
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+    padding-block: 4rem;
+    background:
+        linear-gradient(rgb(17 52 40 / 78%), rgb(17 52 40 / 78%)),
+        linear-gradient(135deg, #4e8069, #17382d);
+}
+
+.hero__content {
+    max-width: 52rem;
+    text-align: center;
+}
+
+.hero__eyebrow,
+.section-label {
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+}
+
+.hero__heading {
+    margin-bottom: 1rem;
+    font-size: clamp(2.3rem, 9vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.hero__text {
+    max-width: 40rem;
+    margin: 0 auto 1.75rem;
+    font-size: 1.05rem;
+}
+
+.hero__button {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+/* ========================================
+   Shared section styles
+   ======================================== */
+
+.content-section {
+    padding-block: 4rem;
+}
+
+.content-section--light {
+    background-color: var(--color-background);
+}
+
+.content-section--muted {
+    background-color: var(--color-surface);
+}
+
+.section-heading {
+    margin-bottom: 1rem;
+    color: var(--color-primary-dark);
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 750;
+}
+
+.section-introduction {
+    max-width: 42rem;
+    margin-bottom: 2rem;
+}
+
+/* ========================================
+   About
+   ======================================== */
+
+.about {
+    display: grid;
+    gap: 2rem;
+}
+
+.about__content {
+    max-width: 46rem;
+}
+
+.about__note {
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-left: 0.35rem solid var(--color-accent);
+    border-radius: var(--radius-small);
+}
+
+.about__note h3 {
+    color: var(--color-primary-dark);
+    font-size: 1.25rem;
+}
+
+/* ========================================
+   Trail cards
+   ======================================== */
+
+.trail-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.trail-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: var(--color-background);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.trail-card__icon {
+    margin-bottom: 0.75rem;
+    font-size: 2.25rem;
+}
+
+.trail-card__heading {
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+}
+
+.trail-card__details {
+    color: #52635b;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.trail-card__link {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ========================================
+   Contact
+   ======================================== */
+
+.contact {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.contact__address {
+    padding-left: 1rem;
+    border-left: 0.25rem solid var(--color-accent);
+    font-style: normal;
+}
+
+.contact-form {
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-large);
+}
+
+.contact-form__heading {
+    color: var(--color-primary-dark);
+}
+
+.contact-form__instructions {
+    font-size: 0.9rem;
+}
+
+.contact-form__group {
+    margin-bottom: 1.25rem;
+}
+
+.contact-form__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+.contact-form__input {
+    border-color: #859b90;
+}
+
+.contact-form__button {
+    width: 100%;
+}
+
+/* ========================================
+   FAQ
+   ======================================== */
+
+.faq {
+    max-width: 55rem;
+}
+
+.faq__list {
+    display: grid;
+    gap: 1rem;
+}
+
+.faq__item {
+    overflow: hidden;
+    background-color: var(--color-background);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.faq__question {
+    padding: 1rem 1.25rem;
+    color: var(--color-primary-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faq__question:hover {
+    background-color: #e8f0eb;
+}
+
+.faq__answer {
+    padding: 0 1.25rem 1rem;
+}
+
+.faq__answer p {
+    margin: 0;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.site-footer {
+    padding-block: 2rem;
+    color: var(--color-text-light);
+    background-color: var(--color-primary-dark);
+}
+
+.site-footer__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.site-footer__branding,
+.site-footer__copyright {
+    margin: 0;
+}
+
+.site-footer__branding {
+    font-weight: 700;
+}
+
+/* ========================================
+   Breakpoint 1: tablets and larger
+   ======================================== */
+
+@media (min-width: 48rem) {
+    .site-nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .about {
+        grid-template-columns: 2fr 1fr;
+        align-items: center;
+    }
+
+    .trail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+    }
+
+    .contact-form__button {
+        width: auto;
+    }
+
+    .site-footer__content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* ========================================
+   Breakpoint 2: desktops and larger
+   ======================================== */
+
+@media (min-width: 64rem) {
+    .site-nav {
+        padding-block: 1.25rem;
+    }
+
+    .site-nav__list {
+        gap: 2rem;
+    }
+
+    .hero__text {
+        font-size: 1.2rem;
+    }
+
+    .content-section {
+        padding-block: 6rem;
+    }
+
+    .trail-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trail-card {
+        padding: 2rem;
+        transition:
+            transform 180ms ease,
+            box-shadow 180ms ease;
+    }
+
+    .trail-card:hover {
+        transform: translateY(-0.35rem);
+        box-shadow: 0 0.75rem 1.75rem rgb(23 56 45 / 18%);
+    }
+
+    .contact-form {
+        padding: 2rem;
+    }
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .trail-card {
+        transition: none;
+    }
+}
+/* Part 2: form validation */
+
+.contact-form__error {
+    margin: 0.35rem 0 0;
+    color: #a51d18;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.contact-form__help {
+    margin: 0.35rem 0 0;
+    color: #46594f;
+    font-size: 0.9rem;
+}
+
+.contact-form__input[aria-invalid="true"] {
+    border: 0.125rem solid #a51d18;
+}
+
+.contact-form__status {
+    min-height: 1.75rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.contact-form__status--error {
+    color: #a51d18;
+}
