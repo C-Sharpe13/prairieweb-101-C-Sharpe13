@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     
-<!-- Content Security Policy -->
+<!-- Allow local scripts and styles plus Bootstrap; block inline scripts and form navigation. -->
 <meta
     http-equiv="Content-Security-Policy"
     content="
@@ -35,7 +35,7 @@
         crossorigin="anonymous"
     >
 
-    <!-- Custom external stylesheet -->
+    <!-- Load custom CSS after Bootstrap so our rules can override its defaults. -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -44,6 +44,7 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
+        <!-- Navigation links jump to sections on this page using their IDs. -->
         <nav class="site-nav container" aria-label="Primary navigation">
             <a class="site-nav__brand" href="#home" aria-label="Explore Alberta Trails home">
                 <span class="site-nav__logo" aria-hidden="true">▲</span>
@@ -71,6 +72,7 @@
             </ul>
         </nav>
 
+        <!-- The hero introduces the site and contains the page's only h1. -->
         <section
             class="hero"
             id="home"
@@ -96,6 +98,7 @@
     </header>
 
     <main id="main-content">
+        <!-- Each section uses its visible heading as its accessible name. -->
         <section
             class="content-section content-section--light"
             id="about"
@@ -122,6 +125,7 @@
                         </p>
                     </div>
 
+                    <!-- Related trail advice is separate from the main About text. -->
                     <aside
                         class="about__note"
                         aria-labelledby="trail-promise-heading"
@@ -150,6 +154,7 @@
                     experience level.
                 </p>
 
+                <!-- Each article is a self-contained trail card in a responsive grid. -->
                 <div class="trail-grid">
                     <article class="trail-card">
                         <div class="trail-card__icon" aria-hidden="true">🌲</div>
@@ -238,6 +243,7 @@
                     </address>
                 </div>
 
+                <!-- novalidate lets script.js handle validation and display custom errors. -->
                 <form
                     class="contact-form"
                     id="enquiry-form"
@@ -252,6 +258,7 @@
                         All fields are required. Required fields are marked with *.
                     </p>
 
+                    <!-- JavaScript updates this polite live region to announce form errors or success. -->
                     <div
                         class="contact-form__status"
                         id="form-status"
@@ -260,6 +267,7 @@
                         aria-atomic="true"
                     ></div>
 
+                    <!-- Labels target input IDs; name attributes become keys in the collected form data. -->
                     <div class="contact-form__group">
                         <label class="contact-form__label" for="name">
                             Name *
@@ -274,6 +282,7 @@
                             aria-invalid="false"
                             required
                         >
+                        <!-- aria-describedby links the input to this error; JavaScript fills its text. -->
                         <p class="contact-form__error" id="name-error"></p>
                     </div>
 
@@ -298,6 +307,7 @@
                         <label class="contact-form__label" for="trail-length">
                             Preferred trail length *
                         </label>
+                        <!-- The empty option requires the user to choose a supported trail length. -->
                         <select
                             class="form-select contact-form__input"
                             id="trail-length"
@@ -318,6 +328,7 @@
                         <label class="contact-form__label" for="message">
                             Message *
                         </label>
+                        <!-- JavaScript checks the 500-character limit so longer text can show an error. -->
                         <textarea
                             class="form-control contact-form__input"
                             id="message"
@@ -333,6 +344,7 @@
                         <p class="contact-form__error" id="message-error"></p>
                     </div>
 
+                    <!-- The submit listener validates every field and prevents a page reload. -->
                     <button
                         class="btn btn-success contact-form__button"
                         type="submit"
@@ -352,6 +364,7 @@
                 <p class="section-label">Helpful information</p>
                 <h2 class="section-heading" id="faq-heading">FAQ</h2>
 
+                <!-- Native details and summary elements expand answers without JavaScript. -->
                 <div class="faq__list">
                     <details class="faq__item">
                         <summary class="faq__question">
@@ -395,6 +408,7 @@
         </section>
     </main>
 
+    <!-- Site-wide branding and copyright information. -->
     <footer class="site-footer">
         <div class="site-footer__content container">
             <p class="site-footer__branding">
@@ -405,6 +419,7 @@
             </p>
         </div>
     </footer>
+    <!-- Run the external module after HTML parsing so the form controls are available. -->
     <script type="module" src="js/script.js"></script>
 </body>
 </html>

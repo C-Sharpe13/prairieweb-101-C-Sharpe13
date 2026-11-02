@@ -2,6 +2,7 @@
    Base styles — mobile first
    ======================================== */
 
+/* Shared variables keep colours, shadows, and rounded corners consistent. */
 :root {
     --color-primary: #234f3f;
     --color-primary-dark: #17382d;
@@ -32,6 +33,7 @@ a {
     color: var(--color-primary);
 }
 
+/* Make keyboard focus visible on links, form controls, and FAQ questions. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -71,6 +73,7 @@ section {
     background-color: var(--color-primary);
 }
 
+/* Stack the brand and navigation on small screens; larger layouts are added below. */
 .site-nav {
     display: flex;
     flex-direction: column;
@@ -145,6 +148,7 @@ section {
     text-transform: uppercase;
 }
 
+/* Scale the heading with the viewport while keeping a readable minimum and maximum. */
 .hero__heading {
     margin-bottom: 1rem;
     font-size: clamp(2.3rem, 9vw, 4.75rem);
@@ -171,6 +175,7 @@ section {
     padding-block: 4rem;
 }
 
+/* BEM: -- marks a modifier, while __ marks an element inside a component. */
 .content-section--light {
     background-color: var(--color-background);
 }
@@ -220,6 +225,7 @@ section {
    Trail cards
    ======================================== */
 
+/* Start with one card per row, then add columns at the tablet and desktop breakpoints. */
 .trail-grid {
     display: grid;
     gap: 1.5rem;
@@ -251,6 +257,7 @@ section {
     font-weight: 700;
 }
 
+/* Push the link to the bottom so cards with different text lengths still line up. */
 .trail-card__link {
     align-self: flex-start;
     margin-top: auto;
@@ -373,6 +380,7 @@ section {
    Breakpoint 1: tablets and larger
    ======================================== */
 
+/* At tablet widths, place navigation and related content side by side. */
 @media (min-width: 48rem) {
     .site-nav {
         flex-direction: row;
@@ -412,6 +420,7 @@ section {
    Breakpoint 2: desktops and larger
    ======================================== */
 
+/* At desktop widths, show three trail columns and increase spacing. */
 @media (min-width: 64rem) {
     .site-nav {
         padding-block: 1.25rem;
@@ -475,10 +484,12 @@ section {
     font-size: 0.9rem;
 }
 
+/* Match the accessibility state set by JavaScript, without adding another CSS class. */
 .contact-form__input[aria-invalid="true"] {
     border: 0.125rem solid #a51d18;
 }
 
+/* Keep the live region present when empty so assistive technology can detect updates. */
 .contact-form__status {
     min-height: 1.75rem;
     margin-bottom: 1rem;
