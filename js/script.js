@@ -1,170 +1,159 @@
-const form = document.querySelector("#enquiry-form");
-const formStatus = document.querySelector("#form-status");
+const form = document.querySelector("#enquiry-form"); // Grab the form so we can handle typing and submission.
+const formStatus = document.querySelector("#form-status"); // This is where the form shows errors or confirms success.
 
-const fields = [
-    document.querySelector("#name"),
-    document.querySelector("#email"),
-    document.querySelector("#trail-length"),
-    document.querySelector("#message")
-];
+const fields = [ // List the fields in the order visitors reach them.
+    document.querySelector("#name"), // The visitor's name.
+    document.querySelector("#email"), // The address they can be reached at.
+    document.querySelector("#trail-length"), // The length they pick from the menu.
+    document.querySelector("#message") // The question they want to ask.
+]; // That’s all four fields.
 
-const timers = new Map();
+const timers = new Map(); // Each field gets its own timer, so typing in one won't cancel another.
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const allowedTrailLengths = new Set(["short", "medium", "long"]);
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // A basic email check: look for an @ and a dot in the domain.
+const allowedTrailLengths = new Set(["short", "medium", "long"]); // These are the three values the dropdown can submit.
 
-// Return an error message, or an empty string for a valid field.
-function getErrorMessage(field) {
-    const value = field.value.trim();
+function getErrorMessage(field) { // Give back a message for a bad value, or an empty string if it's fine.
+    const value = field.value.trim(); // A field with just spaces should count as empty.
 
-    switch (field.name) {
-        case "name":
-            return value === ""
-                ? "Enter your name."
-                : "";
+    switch (field.name) { // Use the HTML name to tell which field we're checking.
+        case "name": // A name only needs to be non-blank.
+            return value === "" // Is anything left after trimming?
+                ? "Enter your name." // If not, ask for a name.
+                : ""; // A non-blank name is fine.
 
-        case "email":
-            if (value === "") {
-                return "Enter your email address.";
-            }
+        case "email": // Check that the email is present and looks like an address.
+            if (value === "") { // Start by checking whether they entered anything.
+                return "Enter your email address."; // Give a specific message when the field is empty.
+            } // Now we know there's something to check.
 
-            return emailPattern.test(value)
-                ? ""
-                : "Enter a valid email address, such as name@example.com.";
+            return emailPattern.test(value) // Does it look like an email address?
+                ? "" // If so, there's nothing to fix.
+                : "Enter a valid email address, such as name@example.com."; // Otherwise, show an example of the expected format.
 
-        case "trailLength":
-            return allowedTrailLengths.has(value)
-                ? ""
-                : "Select your preferred trail length.";
+        case "trailLength": // The dropdown must have a real choice selected.
+            return allowedTrailLengths.has(value) // Look for the selected value in the list of allowed lengths.
+                ? "" // A listed length is fine.
+                : "Select your preferred trail length."; // Ask for a choice if they left the placeholder selected.
 
-        case "message":
-            if (value === "") {
-                return "Enter a message.";
-            }
+        case "message": // The message needs text and has a length limit.
+            if (value === "") { // Spaces by themselves don't count as a message.
+                return "Enter a message."; // Ask the visitor to write a question.
+            } // If there's a message, check its length next.
 
-            return field.value.length <= 500
-                ? ""
-                : "Your message must contain 500 characters or fewer.";
+            return field.value.length <= 500 // Count spaces too, so we check what they actually typed.
+                ? "" // A message of 500 characters or less is fine.
+                : "Your message must contain 500 characters or fewer."; // Tell the visitor how much text the form accepts.
 
-        default:
-            return "";
-    }
-}
+        default: // In case an unfamiliar field gets passed in.
+            return ""; // There isn't a rule for that field.
+    } // Done picking a rule for this field.
+} // All the field checks live above this line.
 
-// Show the field error and update its accessibility state.
-function validateField(field) {
-    const errorElement = document.querySelector(`#${field.id}-error`);
-    const errorMessage = getErrorMessage(field);
+function validateField(field) { // Check one field and show the result next to it.
+    const errorElement = document.querySelector(`#${field.id}-error`); // An input's error paragraph has the same ID with -error added.
+    const errorMessage = getErrorMessage(field); // An empty message means the field is OK.
 
-    field.setAttribute(
-        "aria-invalid",
-        errorMessage === "" ? "false" : "true"
-    );
+    field.setAttribute( // Let assistive technology know whether this field needs attention.
+        "aria-invalid", // This is the attribute screen readers and our CSS look at.
+        errorMessage === "" ? "false" : "true" // Mark it invalid only when there is an error.
+    ); // The input now has its up-to-date validation state.
 
-    errorElement.textContent = errorMessage;
+    errorElement.textContent = errorMessage; // Show the message as plain text, or clear an old error.
 
-    return errorMessage === "";
-}
+    return errorMessage === ""; // Let the submit handler know whether this field passed.
+} // The field and its error text are now in sync.
 
-// Update the shared live region with the currently displayed errors.
-function announceErrors() {
-    const messages = fields
-        .map((field) => {
-            const errorElement = document.querySelector(
-                `#${field.id}-error`
-            );
+function announceErrors() { // Pull the field errors together for the screen reader.
+    const messages = fields // Start with the same list of fields used for validation.
+        .map((field) => { // Check each field's error paragraph in form order.
+            const errorElement = document.querySelector( // Find the paragraph that belongs to this field.
+                `#${field.id}-error` // For example, the email field uses #email-error.
+            ); // That's the paragraph to read from.
 
-            return errorElement.textContent;
-        })
-        .filter((message) => message !== "");
+            return errorElement.textContent; // Take the text the visitor can currently see under the field.
+        }) // This gives us one message per field, including blanks.
+        .filter((message) => message !== ""); // Leave out blanks for fields that are fine.
 
-    const announcement = messages.length > 0
-        ? `Please correct the following: ${messages.join(" ")}`
-        : "";
+    const announcement = messages.length > 0 // Only show an error summary if something needs fixing.
+        ? `Please correct the following: ${messages.join(" ")}` // Put the errors together so they can be read as one update.
+        : ""; // Clear the summary when there are no errors.
 
-    // Avoid repeating an unchanged announcement.
-    if (formStatus.textContent !== announcement) {
-        formStatus.textContent = announcement;
-    }
+    if (formStatus.textContent !== announcement) { // Leave the live region alone if the message hasn't changed.
+        formStatus.textContent = announcement; // Changing the text lets a screen reader announce the update.
+    } // Unchanged text won't trigger another announcement.
 
-    formStatus.classList.toggle(
-        "contact-form__status--error",
-        messages.length > 0
-    );
-}
+    formStatus.classList.toggle( // Keep the colour in step with the error summary.
+        "contact-form__status--error", // This class makes the summary red.
+        messages.length > 0 // Take the class off when the last error is gone.
+    ); // The summary now has the right style.
+} // The live region is up to date.
 
-// Sanitize this demo's output by encoding HTML-sensitive characters.
-// This is HTML entity encoding, not a universal HTML sanitizer.
-function sanitizeText(value) {
-    const entities = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    };
+function sanitizeText(value) { // Escape characters for this demo's output. This isn't an HTML sanitizer.
+    const entities = { // Here's what each special character turns into.
+        "&": "&amp;", // Escape & so it stays a literal ampersand.
+        "<": "&lt;", // Escape < so it can't start a tag in HTML text.
+        ">": "&gt;", // Escape > so it's shown as a literal character.
+        '"': "&quot;", // Escape a double quote.
+        "'": "&#39;" // Escape a single quote.
+    }; // That's the full set of replacements used here.
 
-    return String(value)
-        .trim()
-        .replace(/[&<>"']/g, (character) => entities[character]);
-}
+    return String(value) // Treat the submitted value as text.
+        .trim() // Drop extra spaces at either end.
+        .replace(/[&<>"']/g, (character) => entities[character]); // Swap in the matching entity wherever a special character appears.
+} // Return the cleaned-up text for logging.
 
-// Validate after the user pauses typing for approximately 300 ms.
-form.addEventListener("input", (event) => {
-    const field = event.target;
+form.addEventListener("input", (event) => { // One listener on the form can handle changes to all four fields.
+    const field = event.target; // The event tells us which field just changed.
 
-    if (!fields.includes(field)) {
-        return;
-    }
+    if (!fields.includes(field)) { // Only run validation on fields we know about.
+        return; // Skip anything outside our field list.
+    } // Past this point, the event is from a field we check.
 
-    clearTimeout(timers.get(field));
+    clearTimeout(timers.get(field)); // If they're still typing, stop the old timer.
 
-    const timer = setTimeout(() => {
-        validateField(field);
-        announceErrors();
-        timers.delete(field);
-    }, 300);
+    const timer = setTimeout(() => { // Start a fresh timer for this field.
+        validateField(field); // Once typing pauses, check what they entered.
+        announceErrors(); // Update the summary if the result changed.
+        timers.delete(field); // The timer is done, so there's no need to keep it.
+    }, 300); // Give them about a third of a second before showing feedback.
 
-    timers.set(field, timer);
-});
+    timers.set(field, timer); // Remember this timer in case they type again.
+}); // That covers validation while the visitor types.
 
-// Handle submission without reloading the page.
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
+form.addEventListener("submit", (event) => { // Run this when they submit with the button or keyboard.
+    event.preventDefault(); // Keep the page open instead of sending the form to a server.
 
-    // Cancel pending input validation before validating everything.
-    timers.forEach((timer) => clearTimeout(timer));
-    timers.clear();
+    timers.forEach((timer) => clearTimeout(timer)); // Stop waiting on typing timers because we're checking everything now.
+    timers.clear(); // Clear out the timers we just cancelled.
 
-    let firstInvalidField = null;
+    let firstInvalidField = null; // We don't know which field needs focus until we check them.
 
-    fields.forEach((field) => {
-        const isValid = validateField(field);
+    fields.forEach((field) => { // Check all four fields, even if the first one fails.
+        const isValid = validateField(field); // Update this field's error message and remember the result.
 
-        if (!isValid && firstInvalidField === null) {
-            firstInvalidField = field;
-        }
-    });
+        if (!isValid && firstInvalidField === null) { // Only keep the first field that fails.
+            firstInvalidField = field; // This is where the visitor should land if submission fails.
+        } // Keep the first invalid field when later fields also fail.
+    }); // Every field has now been checked.
 
-    if (firstInvalidField !== null) {
-        announceErrors();
-        firstInvalidField.focus();
-        return;
-    }
+    if (firstInvalidField !== null) { // If anything failed, help the visitor fix it before continuing.
+        announceErrors(); // Give the visitor a list of what needs fixing.
+        firstInvalidField.focus(); // Put the cursor where they can start correcting the form.
+        return; // Don't collect or log values from an invalid form.
+    } // Past this point, all the fields are valid.
 
-    // Collect the form data using the required assessment syntax.
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = Object.fromEntries(new FormData(form).entries()); // Turn the form's named values into a regular object.
 
-    // Encode HTML-sensitive characters before logging the demo data.
-    Object.keys(data).forEach((key) => {
-        data[key] = sanitizeText(data[key]);
-    });
+    Object.keys(data).forEach((key) => { // Look at each value before printing it.
+        data[key] = sanitizeText(data[key]); // Escape HTML-sensitive characters in the value.
+    }); // The values are ready to log.
 
-    console.log(JSON.stringify(data, null, 2));
+    console.log(JSON.stringify(data, null, 2)); // Use two spaces of indentation so the JSON is easy to read.
 
-    formStatus.classList.remove("contact-form__status--error");
+    formStatus.classList.remove("contact-form__status--error"); // The success message shouldn't keep the red error style.
 
-    formStatus.textContent =
-        "Enquiry validated. Your details were logged to the browser console. " +
-        "No message has been sent.";
-});
+    formStatus.textContent = // Reuse the live region to confirm the form passed.
+        "Enquiry validated. Your details were logged to the browser console. " + // Tell the visitor that the values went to the browser console.
+        "No message has been sent."; // Make it clear that nothing was sent.
+}); // That covers both successful and unsuccessful submissions.

@@ -1,9 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
+<!DOCTYPE html><!-- Tell the browser this is an HTML5 page. -->
+<html lang="en"><!-- Let browsers and screen readers know the page is in English. -->
+<head><!-- Page settings and stylesheet links go here. -->
+    <meta charset="UTF-8"><!-- Keep accents and symbols, like the mountain icon, readable. -->
     
-<!-- Allow local scripts and styles plus Bootstrap; block inline scripts and form navigation. -->
+<!-- Keep the security rules ahead of the stylesheets they apply to. -->
+<!-- Choose what the browser is allowed to load or run.
+     http-equiv: Tell the browser these are security rules for this page.
+     content: The rules start inside this quoted value.
+     default-src: Use files from this site unless a rule below says otherwise.
+     script-src: Run JavaScript from this site, but not scripts written into the page.
+     style-src: Load our own styles and this specific Bootstrap file.
+     img-src: Allow site images and small embedded icons, like the dropdown arrow.
+     connect-src: Don't let scripts send network requests.
+     object-src: Don't load browser plug-in content.
+     base-uri: Keep any base URL on the same site.
+     form-action: The browser shouldn't send the form anywhere.
+     Quote: End of the security rules.
+     Tag ending: Finish the opening tag.
+-->
 <meta
     http-equiv="Content-Security-Policy"
     content="
@@ -18,16 +32,25 @@
     "
 >
     <!-- Responsive and search metadata -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Use the device's width so the layout fits on phones. -->
+    <!-- Give search engines a short summary of the site.
+         content: This is the description search engines can use.
+    -->
     <meta name="description"
           content="Explore scenic hiking trails, learn about Explore Alberta Trails, and contact our outdoor team.">
-    <meta name="author" content="Explore Alberta Trails">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#234f3f">
+    <meta name="author" content="Explore Alberta Trails"><!-- Credit Explore Alberta Trails as the author. -->
+    <meta name="robots" content="index, follow"><!-- Let search engines find the page and follow its links. -->
+    <meta name="theme-color" content="#234f3f"><!-- Use the site's green in browsers that support a theme colour. -->
 
-    <title>Explore Alberta Trails | Explore Local Trails</title>
+    <title>Explore Alberta Trails | Explore Local Trails</title><!-- This is the title visitors see on the browser tab. -->
 
-    <!-- Bootstrap CSS only: no JavaScript or optional plugins -->
+    <!-- Load just the Bootstrap stylesheet. The page doesn't need Bootstrap JavaScript.
+         href: This points to the resource or destination we're linking to.
+         rel: Tell the browser to use this link as CSS.
+         integrity: The browser checks this hash before it uses the downloaded file.
+         crossorigin: Fetch the CDN file without sending credentials.
+         Tag ending: Finish the opening tag.
+    -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
         rel="stylesheet"
@@ -35,230 +58,289 @@
         crossorigin="anonymous"
     >
 
-    <!-- Load custom CSS after Bootstrap so our rules can override its defaults. -->
-    <link rel="stylesheet" href="styles.css">
-</head>
+    <link rel="stylesheet" href="styles.css"><!-- Our stylesheet comes last so its rules can override Bootstrap's. -->
+</head><!-- End the head. -->
 
-<body>
+<body><!-- Everything visitors see goes in the body. -->
     <!-- Keyboard users can bypass repeated navigation -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a><!-- Let keyboard users skip the repeated navigation. -->
 
-    <header class="site-header">
+    <header class="site-header"><!-- The navigation and opening section live in the header. -->
         <!-- Navigation links jump to sections on this page using their IDs. -->
-        <nav class="site-nav container" aria-label="Primary navigation">
-            <a class="site-nav__brand" href="#home" aria-label="Explore Alberta Trails home">
-                <span class="site-nav__logo" aria-hidden="true">▲</span>
-                <span>Explore Alberta Trails</span>
-            </a>
+        <nav class="site-nav container" aria-label="Primary navigation"><!-- Give screen reader users a landmark for the main menu. -->
+            <a class="site-nav__brand" href="#home" aria-label="Explore Alberta Trails home"><!-- Click the site name to return to the top section. -->
+                <span class="site-nav__logo" aria-hidden="true">▲</span><!-- This icon is just decoration, so screen readers can skip it. -->
+                <span>Explore Alberta Trails</span><!-- Display a short piece of inline content. -->
+            </a><!-- End of the link. -->
 
-            <ul class="site-nav__list">
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="#home" aria-current="page">
-                        Home
-                    </a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="#about">About</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="#trails">Trails</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="#contact">Contact Us</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="#faq">FAQ</a>
-                </li>
-            </ul>
-        </nav>
+            <ul class="site-nav__list"><!-- Group the navigation links as a list. -->
+                <li class="site-nav__item"><!-- Add one item to the navigation list. -->
+                    <a class="site-nav__link" href="#home" aria-current="page"><!-- Go to the matching section without leaving this page. -->
+                        Home<!-- Display the navigation label for the top section. -->
+                    </a><!-- End of the link. -->
+                </li><!-- End the navigation item. -->
+                <li class="site-nav__item"><!-- Add one item to the navigation list. -->
+                    <a class="site-nav__link" href="#about">About</a><!-- Go to the matching section without leaving this page. -->
+                </li><!-- End the navigation item. -->
+                <li class="site-nav__item"><!-- Add one item to the navigation list. -->
+                    <a class="site-nav__link" href="#trails">Trails</a><!-- Go to the matching section without leaving this page. -->
+                </li><!-- End the navigation item. -->
+                <li class="site-nav__item"><!-- Add one item to the navigation list. -->
+                    <a class="site-nav__link" href="#contact">Contact Us</a><!-- Go to the matching section without leaving this page. -->
+                </li><!-- End the navigation item. -->
+                <li class="site-nav__item"><!-- Add one item to the navigation list. -->
+                    <a class="site-nav__link" href="#faq">FAQ</a><!-- Go to the matching section without leaving this page. -->
+                </li><!-- End the navigation item. -->
+            </ul><!-- End the navigation list. -->
+        </nav><!-- End the nav. -->
 
         <!-- The hero introduces the site and contains the page's only h1. -->
+        <!-- Group related content under a section heading.
+             class: These classes give the element its look and layout.
+             id: Give links, labels, or the script a name to find this element by.
+             aria-labelledby: Let the visible heading double as the screen reader name.
+             Tag ending: Finish the opening tag.
+        -->
         <section
             class="hero"
             id="home"
             aria-labelledby="hero-heading"
         >
-            <div class="hero__content container">
-                <p class="hero__eyebrow">Adventure starts here</p>
+            <div class="hero__content container"><!-- Wrap the hero text and button for centring. -->
+                <p class="hero__eyebrow">Adventure starts here</p><!-- Show a short intro above the main heading. -->
 
-                <h1 class="hero__heading" id="hero-heading">
-                    Find your next trail
-                </h1>
+                <h1 class="hero__heading" id="hero-heading"><!-- This is the page's main heading. -->
+                    Find your next trail<!-- Display the page's main heading. -->
+                </h1><!-- End the main heading. -->
 
-                <p class="hero__text">
-                    Discover accessible routes, peaceful forests, and memorable
-                    outdoor experiences near you.
-                </p>
+                <p class="hero__text"><!-- Describe what visitors can find on the site. -->
+                    Discover accessible routes, peaceful forests, and memorable<!-- Introduce the routes and experiences on the site. -->
+                    outdoor experiences near you.<!-- Finish the description under the main heading. -->
+                </p><!-- End of this paragraph. -->
 
-                <a class="btn btn-light btn-lg hero__button" href="#trails">
-                    Explore trails
-                </a>
-            </div>
-        </section>
-    </header>
+                <a class="btn btn-light btn-lg hero__button" href="#trails"><!-- Link from the hero to the trail list. -->
+                    Explore trails<!-- Label the link to the trail list. -->
+                </a><!-- End of the link. -->
+            </div><!-- End of this group. -->
+        </section><!-- End the section. -->
+    </header><!-- End the header. -->
 
-    <main id="main-content">
+    <main id="main-content"><!-- The skip link brings keyboard users here. -->
         <!-- Each section uses its visible heading as its accessible name. -->
+        <!-- Introduce the organization and its purpose.
+             class: These classes give the element its look and layout.
+             id: Give links, labels, or the script a name to find this element by.
+             aria-labelledby: Let the visible heading double as the screen reader name.
+             Tag ending: Finish the opening tag.
+        -->
         <section
             class="content-section content-section--light"
             id="about"
             aria-labelledby="about-heading"
         >
-            <div class="container">
-                <div class="about">
-                    <div class="about__content">
-                        <p class="section-label">Our story</p>
-                        <h2 class="section-heading" id="about-heading">
-                            About
-                        </h2>
+            <div class="container"><!-- Group related content for layout or styling. -->
+                <div class="about"><!-- Introduce the organization and its purpose. -->
+                    <div class="about__content"><!-- Group the About heading and description. -->
+                        <p class="section-label">Our story</p><!-- Add a short lead-in above the section heading. -->
+                        <h2 class="section-heading" id="about-heading"><!-- Give this section a heading people can navigate to. -->
+                            About<!-- Display the About section heading. -->
+                        </h2><!-- End of the section heading. -->
 
-                        <p>
-                            Explore Alberta Trails helps people confidently explore the
-                            outdoors. We provide straightforward trail
-                            information for new hikers, families, and
-                            experienced adventurers.
-                        </p>
+                        <p><!-- Start a paragraph of text. -->
+                            Explore Alberta Trails helps people confidently explore the<!-- Introduce the site's purpose. -->
+                            outdoors. We provide straightforward trail<!-- Describe the kind of information offered. -->
+                            information for new hikers, families, and<!-- Identify new hikers and families as intended visitors. -->
+                            experienced adventurers.<!-- Include experienced hikers in the audience. -->
+                        </p><!-- End of this paragraph. -->
 
-                        <p>
-                            Our goal is to make nature easier to discover while
-                            encouraging safe and responsible trail use.
-                        </p>
-                    </div>
+                        <p><!-- Start a paragraph of text. -->
+                            Our goal is to make nature easier to discover while<!-- Explain the goal of helping visitors find trails. -->
+                            encouraging safe and responsible trail use.<!-- Encourage safe and responsible hiking. -->
+                        </p><!-- End of this paragraph. -->
+                    </div><!-- End of this group. -->
 
                     <!-- Related trail advice is separate from the main About text. -->
+                    <!-- Put extra hiking advice beside the main About text.
+                         class: These classes give the element its look and layout.
+                         aria-labelledby: Let the visible heading double as the screen reader name.
+                         Tag ending: Finish the opening tag.
+                    -->
                     <aside
                         class="about__note"
                         aria-labelledby="trail-promise-heading"
                     >
-                        <h3 id="trail-promise-heading">Our trail promise</h3>
-                        <p>
-                            Leave no trace, respect wildlife, and help preserve
-                            every trail for future visitors.
-                        </p>
-                    </aside>
-                </div>
-            </div>
-        </section>
+                        <h3 id="trail-promise-heading">Our trail promise</h3><!-- Use a subheading so it fits under the section heading. -->
+                        <p><!-- Start a paragraph of text. -->
+                            Leave no trace, respect wildlife, and help preserve<!-- List ways hikers can care for trails and wildlife. -->
+                            every trail for future visitors.<!-- Explain who benefits from responsible trail use. -->
+                        </p><!-- End of this paragraph. -->
+                    </aside><!-- End the aside. -->
+                </div><!-- End of this group. -->
+            </div><!-- End of this group. -->
+        </section><!-- End the section. -->
 
+        <!-- List the trail cards under one heading.
+             class: These classes give the element its look and layout.
+             id: Give links, labels, or the script a name to find this element by.
+             aria-labelledby: Let the visible heading double as the screen reader name.
+             Tag ending: Finish the opening tag.
+        -->
         <section
             class="content-section content-section--muted"
             id="trails"
             aria-labelledby="trails-heading"
         >
-            <div class="container">
-                <p class="section-label">Choose your route</p>
-                <h2 class="section-heading" id="trails-heading">Trails</h2>
+            <div class="container"><!-- Group related content for layout or styling. -->
+                <p class="section-label">Choose your route</p><!-- Add a short lead-in above the section heading. -->
+                <h2 class="section-heading" id="trails-heading">Trails</h2><!-- Give this section a heading people can navigate to. -->
 
-                <p class="section-introduction">
-                    Select a route that matches your available time and
-                    experience level.
-                </p>
+                <p class="section-introduction"><!-- Introduce the choices shown below. -->
+                    Select a route that matches your available time and<!-- Suggest choosing a route based on available time. -->
+                    experience level.<!-- Also consider hiking experience when choosing a route. -->
+                </p><!-- End of this paragraph. -->
 
                 <!-- Each article is a self-contained trail card in a responsive grid. -->
-                <div class="trail-grid">
-                    <article class="trail-card">
-                        <div class="trail-card__icon" aria-hidden="true">🌲</div>
-                        <h3 class="trail-card__heading">Pine Loop</h3>
-                        <p class="trail-card__details">
-                            Easy · 2.5 km · Approximately 45 minutes
-                        </p>
-                        <p>
-                            A relaxing forest loop with wide paths and several
-                            rest areas.
-                        </p>
+                <div class="trail-grid"><!-- Group the trail cards so CSS Grid can arrange them. -->
+                    <article class="trail-card"><!-- Each trail card makes sense on its own. -->
+                        <div class="trail-card__icon" aria-hidden="true">🌲</div><!-- Show a decorative icon for the trail. -->
+                        <h3 class="trail-card__heading">Pine Loop</h3><!-- Display the trail name as the card heading. -->
+                        <p class="trail-card__details"><!-- Group the difficulty, distance, and estimated time. -->
+                            Easy · 2.5 km · Approximately 45 minutes<!-- These are the quick facts to compare before choosing a trail. -->
+                        </p><!-- End of this paragraph. -->
+                        <p><!-- Start a paragraph of text. -->
+                            A relaxing forest loop with wide paths and several<!-- Describe the setting and width of Pine Loop. -->
+                            rest areas.<!-- Mention places to rest along Pine Loop. -->
+                        </p><!-- End of this paragraph. -->
+                        <!-- This link goes to the form and includes the trail name for screen readers.
+                             class: These classes give the element its look and layout.
+                             href: This points to the resource or destination we're linking to.
+                             aria-label: Provide a descriptive name for assistive technology.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <a
                             class="btn btn-outline-success trail-card__link"
                             href="#contact"
                             aria-label="Ask about the Pine Loop trail"
                         >
-                            Ask about this trail
-                        </a>
-                    </article>
+                            Ask about this trail<!-- Label the link to the enquiry form. -->
+                        </a><!-- End of the link. -->
+                    </article><!-- End the article. -->
 
-                    <article class="trail-card">
-                        <div class="trail-card__icon" aria-hidden="true">🏞️</div>
-                        <h3 class="trail-card__heading">River View</h3>
-                        <p class="trail-card__details">
-                            Moderate · 6 km · Approximately 2 hours
-                        </p>
-                        <p>
-                            Follow the riverbank to an overlook with sweeping
-                            valley views.
-                        </p>
+                    <article class="trail-card"><!-- Each trail card makes sense on its own. -->
+                        <div class="trail-card__icon" aria-hidden="true">🏞️</div><!-- Show a decorative icon for the trail. -->
+                        <h3 class="trail-card__heading">River View</h3><!-- Display the trail name as the card heading. -->
+                        <p class="trail-card__details"><!-- Group the difficulty, distance, and estimated time. -->
+                            Moderate · 6 km · Approximately 2 hours<!-- These are the quick facts to compare before choosing a trail. -->
+                        </p><!-- End of this paragraph. -->
+                        <p><!-- Start a paragraph of text. -->
+                            Follow the riverbank to an overlook with sweeping<!-- Describe the River View route to the overlook. -->
+                            valley views.<!-- Describe the view from the overlook. -->
+                        </p><!-- End of this paragraph. -->
+                        <!-- This link goes to the form and includes the trail name for screen readers.
+                             class: These classes give the element its look and layout.
+                             href: This points to the resource or destination we're linking to.
+                             aria-label: Provide a descriptive name for assistive technology.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <a
                             class="btn btn-outline-success trail-card__link"
                             href="#contact"
                             aria-label="Ask about the River View trail"
                         >
-                            Ask about this trail
-                        </a>
-                    </article>
+                            Ask about this trail<!-- Label the link to the enquiry form. -->
+                        </a><!-- End of the link. -->
+                    </article><!-- End the article. -->
 
-                    <article class="trail-card">
-                        <div class="trail-card__icon" aria-hidden="true">⛰️</div>
-                        <h3 class="trail-card__heading">Summit Ridge</h3>
-                        <p class="trail-card__details">
-                            Difficult · 12 km · Approximately 5 hours
-                        </p>
-                        <p>
-                            A steep mountain route designed for prepared and
-                            experienced hikers.
-                        </p>
+                    <article class="trail-card"><!-- Each trail card makes sense on its own. -->
+                        <div class="trail-card__icon" aria-hidden="true">⛰️</div><!-- Show a decorative icon for the trail. -->
+                        <h3 class="trail-card__heading">Summit Ridge</h3><!-- Display the trail name as the card heading. -->
+                        <p class="trail-card__details"><!-- Group the difficulty, distance, and estimated time. -->
+                            Difficult · 12 km · Approximately 5 hours<!-- These are the quick facts to compare before choosing a trail. -->
+                        </p><!-- End of this paragraph. -->
+                        <p><!-- Start a paragraph of text. -->
+                            A steep mountain route designed for prepared and<!-- Describe the terrain and preparation needed for Summit Ridge. -->
+                            experienced hikers.<!-- Identify who Summit Ridge is intended for. -->
+                        </p><!-- End of this paragraph. -->
+                        <!-- This link goes to the form and includes the trail name for screen readers.
+                             class: These classes give the element its look and layout.
+                             href: This points to the resource or destination we're linking to.
+                             aria-label: Provide a descriptive name for assistive technology.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <a
                             class="btn btn-outline-success trail-card__link"
                             href="#contact"
                             aria-label="Ask about the Summit Ridge trail"
                         >
-                            Ask about this trail
-                        </a>
-                    </article>
-                </div>
-            </div>
-        </section>
+                            Ask about this trail<!-- Label the link to the enquiry form. -->
+                        </a><!-- End of the link. -->
+                    </article><!-- End the article. -->
+                </div><!-- End of this group. -->
+            </div><!-- End of this group. -->
+        </section><!-- End the section. -->
 
+        <!-- Group the contact details and form in one section.
+             class: These classes give the element its look and layout.
+             id: Give links, labels, or the script a name to find this element by.
+             aria-labelledby: Let the visible heading double as the screen reader name.
+             Tag ending: Finish the opening tag.
+        -->
         <section
             class="content-section content-section--light"
             id="contact"
             aria-labelledby="contact-heading"
         >
-            <div class="container contact">
-                <div class="contact__introduction">
-                    <p class="section-label">Plan your adventure</p>
-                    <h2 class="section-heading" id="contact-heading">
-                        Contact Us
-                    </h2>
+            <div class="container contact"><!-- Group the contact details and form in one section. -->
+                <div class="contact__introduction"><!-- Group the heading, explanation, and address. -->
+                    <p class="section-label">Plan your adventure</p><!-- Add a short lead-in above the section heading. -->
+                    <h2 class="section-heading" id="contact-heading"><!-- Give this section a heading people can navigate to. -->
+                        Contact Us<!-- Display the heading above the contact details. -->
+                    </h2><!-- End of the section heading. -->
 
-                    <p>
-                        Send us a question about trail conditions,
-                        accessibility, or trip preparation.
-                    </p>
+                    <p><!-- Start a paragraph of text. -->
+                        Send us a question about trail conditions,<!-- Invite questions about conditions on the trails. -->
+                        accessibility, or trip preparation.<!-- Give more examples of enquiry topics. -->
+                    </p><!-- End of this paragraph. -->
 
-                    <address class="contact__address">
-                        <strong>Explore Alberta Trails Visitor Centre</strong><br>
-                        125 Forest Road<br>
-                        Calgary, Alberta<br>
-                        <a href="mailto:hello@explorealbertatrails.example">
-                            hello@explorealbertatrails.example
-                        </a>
-                    </address>
-                </div>
+                    <address class="contact__address"><!-- Keep the visitor centre address and email together. -->
+                        <strong>Explore Alberta Trails Visitor Centre</strong><br><!-- Emphasize the visitor centre name and break to the next address line. -->
+                        125 Forest Road<br><!-- Display the street address and start a new line. -->
+                        Calgary, Alberta<br><!-- Display the city and province and start a new line. -->
+                        <a href="mailto:hello@explorealbertatrails.example"><!-- Let visitors start an email in their usual mail app. -->
+                            hello@explorealbertatrails.example<!-- Display the email address as the link text. -->
+                        </a><!-- End of the link. -->
+                    </address><!-- End the address. -->
+                </div><!-- End of this group. -->
 
-                <!-- novalidate lets script.js handle validation and display custom errors. -->
+                <!-- This is the form visitors use to ask about a trail.
+                     class: These classes give the element its look and layout.
+                     id: This is how script.js finds the form.
+                     aria-labelledby: Let the visible heading double as the screen reader name.
+                     novalidate: Use our own validation messages instead of the browser pop-ups.
+                     Tag ending: Finish the opening tag.
+                -->
                 <form
                     class="contact-form"
                     id="enquiry-form"
                     aria-labelledby="contact-form-heading"
                     novalidate
                 >
-                    <h3 class="contact-form__heading" id="contact-form-heading">
-                        Trail Enquiry Form
-                    </h3>
+                    <h3 class="contact-form__heading" id="contact-form-heading"><!-- Use a subheading so it fits under the section heading. -->
+                        Trail Enquiry Form<!-- Display the form heading used as its accessible name. -->
+                    </h3><!-- End of the subheading. -->
 
-                    <p class="contact-form__instructions" id="required-note">
-                        All fields are required. Required fields are marked with *.
-                    </p>
+                    <p class="contact-form__instructions" id="required-note"><!-- Tell visitors what the stars on the labels mean. -->
+                        All fields are required. Required fields are marked with *.<!-- Explain which fields are required and what the asterisk means. -->
+                    </p><!-- End of this paragraph. -->
 
-                    <!-- JavaScript updates this polite live region to announce form errors or success. -->
+                    <!-- Use one place for both the error summary and the success message.
+                         class: These classes give the element its look and layout.
+                         id: This is where the script writes its updates.
+                         role: Mark this as feedback about the form.
+                         aria-live: Let screen readers wait for a pause before reading an update.
+                         aria-atomic: Read the whole message, even if only part of it changed.
+                         Tag ending: Close the tag and leave the live region empty until JavaScript updates it.
+                    -->
                     <div
                         class="contact-form__status"
                         id="form-status"
@@ -268,10 +350,21 @@
                     ></div>
 
                     <!-- Labels target input IDs; name attributes become keys in the collected form data. -->
-                    <div class="contact-form__group">
-                        <label class="contact-form__label" for="name">
-                            Name *
-                        </label>
+                    <div class="contact-form__group"><!-- Keep this field, its label, and its feedback together. -->
+                        <label class="contact-form__label" for="name"><!-- Match the field's ID so clicking the label can focus the field. -->
+                            Name *<!-- Display the required name label. -->
+                        </label><!-- End of the label. -->
+                        <!-- Add a field for a short value.
+                             class: These classes give the element its look and layout.
+                             type: Use a single line of text for the visitor's name.
+                             id: Match the label and the script to this field.
+                             name: Use this name as the key when the script collects the form values.
+                             autocomplete: Let the browser suggest a saved value for this field.
+                             aria-describedby: Let screen readers find the help or error text for this field.
+                             aria-invalid: Start with no error. The script marks the field invalid if it fails a check.
+                             required: The visitor needs to fill this in.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <input
                             class="form-control contact-form__input"
                             type="text"
@@ -282,14 +375,24 @@
                             aria-invalid="false"
                             required
                         >
-                        <!-- aria-describedby links the input to this error; JavaScript fills its text. -->
-                        <p class="contact-form__error" id="name-error"></p>
-                    </div>
+                        <p class="contact-form__error" id="name-error"></p><!-- The script puts this field's error here if there is one. -->
+                    </div><!-- End of this group. -->
 
-                    <div class="contact-form__group">
-                        <label class="contact-form__label" for="email">
-                            Email *
-                        </label>
+                    <div class="contact-form__group"><!-- Keep this field, its label, and its feedback together. -->
+                        <label class="contact-form__label" for="email"><!-- Match the field's ID so clicking the label can focus the field. -->
+                            Email *<!-- Display the required email label. -->
+                        </label><!-- End of the label. -->
+                        <!-- Add a field for a short value.
+                             class: These classes give the element its look and layout.
+                             type: Tell browsers this is an email field, including on mobile keyboards.
+                             id: Match the label and the script to this field.
+                             name: Use this name as the key when the script collects the form values.
+                             autocomplete: Let the browser suggest a saved value for this field.
+                             aria-describedby: Let screen readers find the help or error text for this field.
+                             aria-invalid: Start with no error. The script marks the field invalid if it fails a check.
+                             required: The visitor needs to fill this in.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <input
                             class="form-control contact-form__input"
                             type="email"
@@ -300,14 +403,22 @@
                             aria-invalid="false"
                             required
                         >
-                        <p class="contact-form__error" id="email-error"></p>
-                    </div>
+                        <p class="contact-form__error" id="email-error"></p><!-- The script puts this field's error here if there is one. -->
+                    </div><!-- End of this group. -->
 
-                    <div class="contact-form__group">
-                        <label class="contact-form__label" for="trail-length">
-                            Preferred trail length *
-                        </label>
-                        <!-- The empty option requires the user to choose a supported trail length. -->
+                    <div class="contact-form__group"><!-- Keep this field, its label, and its feedback together. -->
+                        <label class="contact-form__label" for="trail-length"><!-- Match the field's ID so clicking the label can focus the field. -->
+                            Preferred trail length *<!-- Display the required trail length label. -->
+                        </label><!-- End of the label. -->
+                        <!-- Let the visitor pick the trail length from a short list.
+                             class: These classes give the element its look and layout.
+                             id: Match the label and the script to this field.
+                             name: Use this name as the key when the script collects the form values.
+                             aria-describedby: Let screen readers find the help or error text for this field.
+                             aria-invalid: Start with no error. The script marks the field invalid if it fails a check.
+                             required: The visitor needs to fill this in.
+                             Tag ending: Finish the opening tag.
+                        -->
                         <select
                             class="form-select contact-form__input"
                             id="trail-length"
@@ -316,19 +427,29 @@
                             aria-invalid="false"
                             required
                         >
-                            <option value="">Select a trail length</option>
-                            <option value="short">Short — under 5 km</option>
-                            <option value="medium">Medium — 5 to 10 km</option>
-                            <option value="long">Long — over 10 km</option>
-                        </select>
-                        <p class="contact-form__error" id="trail-length-error"></p>
-                    </div>
+                            <option value="">Select a trail length</option><!-- Start with an empty choice so the visitor has to pick a length. -->
+                            <option value="short">Short — under 5 km</option><!-- Send "short" if the visitor picks this option. -->
+                            <option value="medium">Medium — 5 to 10 km</option><!-- Send "medium" if the visitor picks this option. -->
+                            <option value="long">Long — over 10 km</option><!-- Send "long" if the visitor picks this option. -->
+                        </select><!-- End of the dropdown choices. -->
+                        <p class="contact-form__error" id="trail-length-error"></p><!-- The script puts this field's error here if there is one. -->
+                    </div><!-- End of this group. -->
 
-                    <div class="contact-form__group">
-                        <label class="contact-form__label" for="message">
-                            Message *
-                        </label>
+                    <div class="contact-form__group"><!-- Keep this field, its label, and its feedback together. -->
+                        <label class="contact-form__label" for="message"><!-- Match the field's ID so clicking the label can focus the field. -->
+                            Message *<!-- Display the required message label. -->
+                        </label><!-- End of the label. -->
                         <!-- JavaScript checks the 500-character limit so longer text can show an error. -->
+                        <!-- Give visitors room to write their question.
+                             class: These classes give the element its look and layout.
+                             id: Match the label and the script to this field.
+                             name: Use this name as the key when the script collects the form values.
+                             rows: Show about five lines before the visitor starts typing.
+                             aria-describedby: Let screen readers find the help or error text for this field.
+                             aria-invalid: Start with no error. The script marks the field invalid if it fails a check.
+                             required: The visitor needs to fill this in.
+                             Tag ending: Close the tag and leave the message field empty.
+                        -->
                         <textarea
                             class="form-control contact-form__input"
                             id="message"
@@ -338,88 +459,97 @@
                             aria-invalid="false"
                             required
                         ></textarea>
-                        <p class="contact-form__help" id="message-help">
-                            Maximum 500 characters.
-                        </p>
-                        <p class="contact-form__error" id="message-error"></p>
-                    </div>
+                        <p class="contact-form__help" id="message-help"><!-- Tell visitors the message length limit. -->
+                            Maximum 500 characters.<!-- Show the limit before the visitor writes a question. -->
+                        </p><!-- End of this paragraph. -->
+                        <p class="contact-form__error" id="message-error"></p><!-- The script puts this field's error here if there is one. -->
+                    </div><!-- End of this group. -->
 
-                    <!-- The submit listener validates every field and prevents a page reload. -->
+                    <!-- This button runs the form's checks when pressed.
+                         class: These classes give the element its look and layout.
+                         type: Trigger the form's submit handler when pressed.
+                         Tag ending: Finish the opening tag.
+                    -->
                     <button
                         class="btn btn-success contact-form__button"
                         type="submit"
                     >
-                        Submit enquiry
-                    </button>
-                </form>
-            </div>
-        </section>
+                        Submit enquiry<!-- Show the text of the submit button. -->
+                    </button><!-- End the button. -->
+                </form><!-- End the form. -->
+            </div><!-- End of this group. -->
+        </section><!-- End the section. -->
 
+        <!-- Group the common questions under one heading.
+             class: These classes give the element its look and layout.
+             id: Give links, labels, or the script a name to find this element by.
+             aria-labelledby: Let the visible heading double as the screen reader name.
+             Tag ending: Finish the opening tag.
+        -->
         <section
             class="content-section content-section--muted"
             id="faq"
             aria-labelledby="faq-heading"
         >
-            <div class="container faq">
-                <p class="section-label">Helpful information</p>
-                <h2 class="section-heading" id="faq-heading">FAQ</h2>
+            <div class="container faq"><!-- Group the common questions under one heading. -->
+                <p class="section-label">Helpful information</p><!-- Add a short lead-in above the section heading. -->
+                <h2 class="section-heading" id="faq-heading">FAQ</h2><!-- Give this section a heading people can navigate to. -->
 
                 <!-- Native details and summary elements expand answers without JavaScript. -->
-                <div class="faq__list">
-                    <details class="faq__item">
-                        <summary class="faq__question">
-                            Do I need to register before hiking?
-                        </summary>
-                        <div class="faq__answer">
-                            <p>
-                                Registration is not required for most trails,
-                                but checking current conditions before leaving
-                                is recommended.
-                            </p>
-                        </div>
-                    </details>
+                <div class="faq__list"><!-- Group the expandable questions. -->
+                    <details class="faq__item"><!-- The browser can open and close this answer on its own. -->
+                        <summary class="faq__question"><!-- Click this question to show or hide the answer. -->
+                            Do I need to register before hiking?<!-- Ask whether hikers need to register. -->
+                        </summary><!-- End the FAQ question. -->
+                        <div class="faq__answer"><!-- Wrap the answer that appears when the panel is open. -->
+                            <p><!-- Start a paragraph of text. -->
+                                Registration is not required for most trails,<!-- Explain that registration is usually not needed. -->
+                                but checking current conditions before leaving<!-- Suggest checking conditions before heading out. -->
+                                is recommended.<!-- Finish the advice about checking conditions. -->
+                            </p><!-- End of this paragraph. -->
+                        </div><!-- End of this group. -->
+                    </details><!-- End the FAQ panel. -->
 
-                    <details class="faq__item">
-                        <summary class="faq__question">
-                            Are dogs allowed on the trails?
-                        </summary>
-                        <div class="faq__answer">
-                            <p>
-                                Dogs are permitted on designated routes when
-                                kept on a leash. Follow all posted signs.
-                            </p>
-                        </div>
-                    </details>
+                    <details class="faq__item"><!-- The browser can open and close this answer on its own. -->
+                        <summary class="faq__question"><!-- Click this question to show or hide the answer. -->
+                            Are dogs allowed on the trails?<!-- Ask whether hikers can bring dogs. -->
+                        </summary><!-- End the FAQ question. -->
+                        <div class="faq__answer"><!-- Wrap the answer that appears when the panel is open. -->
+                            <p><!-- Start a paragraph of text. -->
+                                Dogs are permitted on designated routes when<!-- Explain that dog access depends on the route. -->
+                                kept on a leash. Follow all posted signs.<!-- Remind hikers to leash dogs and follow signage. -->
+                            </p><!-- End of this paragraph. -->
+                        </div><!-- End of this group. -->
+                    </details><!-- End the FAQ panel. -->
 
-                    <details class="faq__item">
-                        <summary class="faq__question">
-                            What should I bring?
-                        </summary>
-                        <div class="faq__answer">
-                            <p>
-                                Bring water, weather-appropriate clothing,
-                                sturdy footwear, a charged phone, and a basic
-                                first-aid kit.
-                            </p>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-    </main>
+                    <details class="faq__item"><!-- The browser can open and close this answer on its own. -->
+                        <summary class="faq__question"><!-- Click this question to show or hide the answer. -->
+                            What should I bring?<!-- Ask what to pack for a hike. -->
+                        </summary><!-- End the FAQ question. -->
+                        <div class="faq__answer"><!-- Wrap the answer that appears when the panel is open. -->
+                            <p><!-- Start a paragraph of text. -->
+                                Bring water, weather-appropriate clothing,<!-- Start the suggested packing list. -->
+                                sturdy footwear, a charged phone, and a basic<!-- Continue the list of suggested supplies. -->
+                                first-aid kit.<!-- Finish the list with first-aid supplies. -->
+                            </p><!-- End of this paragraph. -->
+                        </div><!-- End of this group. -->
+                    </details><!-- End the FAQ panel. -->
+                </div><!-- End of this group. -->
+            </div><!-- End of this group. -->
+        </section><!-- End the section. -->
+    </main><!-- End the main. -->
 
     <!-- Site-wide branding and copyright information. -->
-    <footer class="site-footer">
-        <div class="site-footer__content container">
-            <p class="site-footer__branding">
-                <span aria-hidden="true">▲</span> Explore Alberta Trails
-            </p>
-            <p class="site-footer__copyright">
-                &copy; 2026 Explore Alberta Trails. Explore responsibly.
-            </p>
-        </div>
-    </footer>
-    <!-- Run the external module after HTML parsing so the form controls are available. -->
-    <script type="module" src="js/script.js"></script>
-</body>
-</html>
+    <footer class="site-footer"><!-- Group the site's branding and copyright information. -->
+        <div class="site-footer__content container"><!-- Group the footer text for responsive alignment. -->
+            <p class="site-footer__branding"><!-- Repeat the brand in the footer. -->
+                <span aria-hidden="true">▲</span> Explore Alberta Trails<!-- Display a short piece of inline content. -->
+            </p><!-- End of this paragraph. -->
+            <p class="site-footer__copyright"><!-- Show the copyright and closing message. -->
+                &copy; 2026 Explore Alberta Trails. Explore responsibly.<!-- Display the copyright year, site name, and closing message. -->
+            </p><!-- End of this paragraph. -->
+        </div><!-- End of this group. -->
+    </footer><!-- End the footer. -->
+    <script type="module" src="js/script.js"></script><!-- Load the script that checks the form and logs valid submissions. -->
+</body><!-- End the body. -->
+</html><!-- End the html. -->

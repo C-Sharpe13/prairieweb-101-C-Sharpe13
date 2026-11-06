@@ -3,500 +3,500 @@
    ======================================== */
 
 /* Shared variables keep colours, shadows, and rounded corners consistent. */
-:root {
-    --color-primary: #234f3f;
-    --color-primary-dark: #17382d;
-    --color-accent: #e9b44c;
-    --color-background: #ffffff;
-    --color-surface: #f2f6f3;
-    --color-text: #25302b;
-    --color-text-light: #ffffff;
-    --color-border: #cfdbd4;
-    --shadow-card: 0 0.4rem 1.25rem rgb(23 56 45 / 12%);
-    --radius-small: 0.4rem;
-    --radius-large: 1rem;
-}
+:root { /* Keep the site colours and sizes in one place. */
+    --color-primary: #234f3f; /* Main green used for links and the header. */
+    --color-primary-dark: #17382d; /* Darker green used for headings and the footer. */
+    --color-accent: #e9b44c; /* Gold accent used for highlights and focus rings. */
+    --color-background: #ffffff; /* White page and card background. */
+    --color-surface: #f2f6f3; /* Light green surface used for alternate sections. */
+    --color-text: #25302b; /* Default dark text colour. */
+    --color-text-light: #ffffff; /* White text for dark backgrounds. */
+    --color-border: #cfdbd4; /* Soft border colour for cards and panels. */
+    --shadow-card: 0 0.4rem 1.25rem rgb(23 56 45 / 12%); /* Default shadow for trail cards. */
+    --radius-small: 0.4rem; /* Small rounding for corners. */
+    --radius-large: 1rem; /* Larger rounding for cards and the form. */
+} /* End of this rule. */
 
-html {
-    scroll-behavior: smooth;
-}
+html { /* Scrolling settings for the whole page. */
+    scroll-behavior: smooth; /* Scroll to the section instead of jumping there. */
+} /* End of this rule. */
 
-body {
-    margin: 0;
-    color: var(--color-text);
-    background-color: var(--color-background);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
-}
+body { /* Set the look the page starts with. */
+    margin: 0; /* Remove the browser's default outer spacing. */
+    color: var(--color-text); /* Use the site's default text colour. */
+    background-color: var(--color-background); /* Keep the background white. */
+    font-family: Arial, Helvetica, sans-serif; /* Use Arial if it's available, then try the fonts listed after it. */
+    line-height: 1.7; /* Give the text room to breathe. */
+} /* End of this rule. */
 
-a {
-    color: var(--color-primary);
-}
+a { /* Use the main green for links by default. */
+    color: var(--color-primary); /* Use the site's main green here. */
+} /* End of this rule. */
 
 /* Make keyboard focus visible on links, form controls, and FAQ questions. */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-    outline: 0.2rem solid var(--color-accent);
-    outline-offset: 0.2rem;
-}
+a:focus-visible, /* Show keyboard focus on links. */
+button:focus-visible, /* Show keyboard focus on buttons. */
+input:focus-visible, /* Show keyboard focus on inputs. */
+select:focus-visible, /* Show keyboard focus on dropdowns. */
+textarea:focus-visible, /* Show keyboard focus on text areas. */
+summary:focus-visible { /* Show keyboard focus on FAQ questions. */
+    outline: 0.2rem solid var(--color-accent); /* Give keyboard users a gold outline to follow. */
+    outline-offset: 0.2rem; /* Keep the outline from touching the element. */
+} /* End of this rule. */
 
-section {
-    scroll-margin-top: 2rem;
-}
+section { /* Give section links room to land. */
+    scroll-margin-top: 2rem; /* Leave a little room above the section after scrolling. */
+} /* End of this rule. */
 
 /* Hidden until focused by a keyboard user */
-.skip-link {
-    position: absolute;
-    top: -5rem;
-    left: 1rem;
-    z-index: 1000;
-    padding: 0.75rem 1rem;
-    color: var(--color-text-light);
-    background-color: var(--color-primary-dark);
-    border-radius: var(--radius-small);
-}
+.skip-link { /* Keep the skip link offscreen until focused. */
+    position: absolute; /* Take the skip link out of the regular page layout. */
+    top: -5rem; /* Keep the skip link out of sight above the page. */
+    left: 1rem; /* Keep the skip link a little in from the left. */
+    z-index: 1000; /* Make sure other content can't cover the skip link. */
+    padding: 0.75rem 1rem; /* Leave room between the text and the edge. */
+    color: var(--color-text-light); /* Use white text against the darker background. */
+    background-color: var(--color-primary-dark); /* Use the dark green background. */
+    border-radius: var(--radius-small); /* Soften the corners with the shared radius. */
+} /* End of this rule. */
 
-.skip-link:focus {
-    top: 1rem;
-}
+.skip-link:focus { /* Reveal the skip link when it receives focus. */
+    top: 1rem; /* Bring the skip link back into view. */
+} /* End of this rule. */
 
 /* ========================================
    Header and navigation
    ======================================== */
 
-.site-header {
-    color: var(--color-text-light);
-    background-color: var(--color-primary);
-}
+.site-header { /* Style the site header. */
+    color: var(--color-text-light); /* Use white text against the darker background. */
+    background-color: var(--color-primary); /* Use the site's main green behind this section. */
+} /* End of this rule. */
 
 /* Stack the brand and navigation on small screens; larger layouts are added below. */
-.site-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-    padding-block: 1rem;
-}
+.site-nav { /* Lay out the brand and navigation links. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    flex-direction: column; /* Stack the items vertically. */
+    gap: 1rem; /* Leave a little room between items. */
+    align-items: center; /* Centre the items across the row or column. */
+    padding-block: 1rem; /* Add breathing room above and below the content. */
+} /* End of this rule. */
 
-.site-nav__brand {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    color: var(--color-text-light);
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-decoration: none;
-}
+.site-nav__brand { /* Align the logo and site name. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    gap: 0.5rem; /* Leave a little room between items. */
+    align-items: center; /* Centre the items across the row or column. */
+    color: var(--color-text-light); /* Use white text against the darker background. */
+    font-size: 1.4rem; /* Give this text a size that fits its role. */
+    font-weight: 700; /* Give this text a little more weight. */
+    text-decoration: none; /* Control the underline on the link. */
+} /* End of this rule. */
 
-.site-nav__logo {
-    color: var(--color-accent);
-}
+.site-nav__logo { /* Highlight the decorative logo. */
+    color: var(--color-accent); /* Use gold to make this stand out. */
+} /* End of this rule. */
 
-.site-nav__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
+.site-nav__list { /* Arrange the navigation links. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    flex-wrap: wrap; /* Let the links wrap if there's not enough room. */
+    gap: 0.5rem 1rem; /* Leave a little room between items. */
+    justify-content: center; /* Keep the items centred. */
+    margin: 0; /* Remove the browser's default outer spacing. */
+    padding: 0; /* Remove the browser's default list padding. */
+    list-style: none; /* The navigation doesn't need bullets. */
+} /* End of this rule. */
 
-.site-nav__link {
-    color: var(--color-text-light);
-    font-weight: 600;
-    text-decoration: none;
-}
+.site-nav__link { /* Style each navigation link. */
+    color: var(--color-text-light); /* Use white text against the darker background. */
+    font-weight: 600; /* Give this text a little more weight. */
+    text-decoration: none; /* Control the underline on the link. */
+} /* End of this rule. */
 
-.site-nav__link:hover,
-.site-nav__link[aria-current="page"] {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.35rem;
-}
+.site-nav__link:hover, /* Highlight a navigation link when hovered. */
+.site-nav__link[aria-current="page"] { /* Also highlight the current page link. */
+    color: var(--color-accent); /* Use gold to make this stand out. */
+    text-decoration: underline; /* Control the underline on the link. */
+    text-underline-offset: 0.35rem; /* Leave a little room below the text before the underline. */
+} /* End of this rule. */
 
 /* ========================================
    Hero
    ======================================== */
 
-.hero {
-    display: flex;
-    align-items: center;
-    min-height: 70vh;
-    padding-block: 4rem;
-    background:
-        linear-gradient(rgb(17 52 40 / 78%), rgb(17 52 40 / 78%)),
-        linear-gradient(135deg, #4e8069, #17382d);
-}
+.hero { /* Lay out the opening section. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    align-items: center; /* Centre the items across the row or column. */
+    min-height: 70vh; /* Let the hero fill most of the first screen. */
+    padding-block: 4rem; /* Add breathing room above and below the content. */
+    background: /* Use two gradients to give the hero its dark green background. */
+        linear-gradient(rgb(17 52 40 / 78%), rgb(17 52 40 / 78%)), /* Darken the background so the white text stands out. */
+        linear-gradient(135deg, #4e8069, #17382d); /* Blend these two greens under the darker layer. */
+} /* End of this rule. */
 
-.hero__content {
-    max-width: 52rem;
-    text-align: center;
-}
+.hero__content { /* Constrain and centre the hero text. */
+    max-width: 52rem; /* Keep the text at a comfortable reading width. */
+    text-align: center; /* Centre the text in the available space. */
+} /* End of this rule. */
 
-.hero__eyebrow,
-.section-label {
-    margin-bottom: 0.5rem;
-    color: var(--color-accent);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.12rem;
-    text-transform: uppercase;
-}
+.hero__eyebrow, /* Style the small label above the hero heading. */
+.section-label { /* Share the same label style in content sections. */
+    margin-bottom: 0.5rem; /* Leave room before the next item. */
+    color: var(--color-accent); /* Use gold to make this stand out. */
+    font-size: 0.85rem; /* Give this text a size that fits its role. */
+    font-weight: 700; /* Give this text a little more weight. */
+    letter-spacing: 0.12rem; /* Space out the letters a little. */
+    text-transform: uppercase; /* Show this label in all caps. */
+} /* End of this rule. */
 
 /* Scale the heading with the viewport while keeping a readable minimum and maximum. */
-.hero__heading {
-    margin-bottom: 1rem;
-    font-size: clamp(2.3rem, 9vw, 4.75rem);
-    font-weight: 800;
-    line-height: 1.05;
-}
+.hero__heading { /* Style the main page heading. */
+    margin-bottom: 1rem; /* Leave room before the next item. */
+    font-size: clamp(2.3rem, 9vw, 4.75rem); /* Scale with the screen without getting too small or too big. */
+    font-weight: 800; /* Give this text a little more weight. */
+    line-height: 1.05; /* Give the text room to breathe. */
+} /* End of this rule. */
 
-.hero__text {
-    max-width: 40rem;
-    margin: 0 auto 1.75rem;
-    font-size: 1.05rem;
-}
+.hero__text { /* Keep the opening description easy to read. */
+    max-width: 40rem; /* Keep the text at a comfortable reading width. */
+    margin: 0 auto 1.75rem; /* Centre the text and leave some room underneath. */
+    font-size: 1.05rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
-.hero__button {
-    color: var(--color-primary-dark);
-    font-weight: 700;
-}
+.hero__button { /* Style the hero link button. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
 /* ========================================
    Shared section styles
    ======================================== */
 
-.content-section {
-    padding-block: 4rem;
-}
+.content-section { /* Apply shared section spacing. */
+    padding-block: 4rem; /* Add breathing room above and below the content. */
+} /* End of this rule. */
 
 /* BEM: -- marks a modifier, while __ marks an element inside a component. */
-.content-section--light {
-    background-color: var(--color-background);
-}
+.content-section--light { /* Apply the light background variant. */
+    background-color: var(--color-background); /* Keep the background white. */
+} /* End of this rule. */
 
-.content-section--muted {
-    background-color: var(--color-surface);
-}
+.content-section--muted { /* Apply the tinted background variant. */
+    background-color: var(--color-surface); /* Use the light green tint to set this area apart. */
+} /* End of this rule. */
 
-.section-heading {
-    margin-bottom: 1rem;
-    color: var(--color-primary-dark);
-    font-size: clamp(2rem, 7vw, 3rem);
-    font-weight: 750;
-}
+.section-heading { /* Style headings shared by the content sections. */
+    margin-bottom: 1rem; /* Leave room before the next item. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-size: clamp(2rem, 7vw, 3rem); /* Scale with the screen without getting too small or too big. */
+    font-weight: 750; /* Give this text a little more weight. */
+} /* End of this rule. */
 
-.section-introduction {
-    max-width: 42rem;
-    margin-bottom: 2rem;
-}
+.section-introduction { /* Constrain the introductory copy. */
+    max-width: 42rem; /* Keep the text at a comfortable reading width. */
+    margin-bottom: 2rem; /* Leave room before the next item. */
+} /* End of this rule. */
 
 /* ========================================
    About
    ======================================== */
 
-.about {
-    display: grid;
-    gap: 2rem;
-}
+.about { /* Lay out the About text and note. */
+    display: grid; /* Use Grid to line up these items. */
+    gap: 2rem; /* Leave a little room between items. */
+} /* End of this rule. */
 
-.about__content {
-    max-width: 46rem;
-}
+.about__content { /* Keep the About text at a readable width. */
+    max-width: 46rem; /* Keep the text at a comfortable reading width. */
+} /* End of this rule. */
 
-.about__note {
-    padding: 1.5rem;
-    background-color: var(--color-surface);
-    border-left: 0.35rem solid var(--color-accent);
-    border-radius: var(--radius-small);
-}
+.about__note { /* Style the trail promise note. */
+    padding: 1.5rem; /* Leave room between the text and the edge. */
+    background-color: var(--color-surface); /* Use the light green tint to set this area apart. */
+    border-left: 0.35rem solid var(--color-accent); /* Add an accent stripe to the left edge. */
+    border-radius: var(--radius-small); /* Soften the corners with the shared radius. */
+} /* End of this rule. */
 
-.about__note h3 {
-    color: var(--color-primary-dark);
-    font-size: 1.25rem;
-}
+.about__note h3 { /* Style the heading inside the note. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-size: 1.25rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
 /* ========================================
    Trail cards
    ======================================== */
 
 /* Start with one card per row, then add columns at the tablet and desktop breakpoints. */
-.trail-grid {
-    display: grid;
-    gap: 1.5rem;
-}
+.trail-grid { /* Lay out the trail cards. */
+    display: grid; /* Use Grid to line up these items. */
+    gap: 1.5rem; /* Leave a little room between items. */
+} /* End of this rule. */
 
-.trail-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    background-color: var(--color-background);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-large);
-    box-shadow: var(--shadow-card);
-}
+.trail-card { /* Style and arrange the contents of each trail card. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    flex-direction: column; /* Stack the items vertically. */
+    padding: 1.5rem; /* Leave room between the text and the edge. */
+    background-color: var(--color-background); /* Keep the background white. */
+    border: 0.0625rem solid var(--color-border); /* Draw a border around the panel. */
+    border-radius: var(--radius-large); /* Soften the corners with the shared radius. */
+    box-shadow: var(--shadow-card); /* Give the card a bit of depth. */
+} /* End of this rule. */
 
-.trail-card__icon {
-    margin-bottom: 0.75rem;
-    font-size: 2.25rem;
-}
+.trail-card__icon { /* Size and space the trail icon. */
+    margin-bottom: 0.75rem; /* Leave room before the next item. */
+    font-size: 2.25rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
-.trail-card__heading {
-    color: var(--color-primary-dark);
-    font-size: 1.5rem;
-}
+.trail-card__heading { /* Style each trail name. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-size: 1.5rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
-.trail-card__details {
-    color: #52635b;
-    font-size: 0.95rem;
-    font-weight: 700;
-}
+.trail-card__details { /* Emphasize the difficulty, distance, and time. */
+    color: #52635b; /* Use a quieter colour for supporting text. */
+    font-size: 0.95rem; /* Give this text a size that fits its role. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
 /* Push the link to the bottom so cards with different text lengths still line up. */
-.trail-card__link {
-    align-self: flex-start;
-    margin-top: auto;
-}
+.trail-card__link { /* Align the card's enquiry link. */
+    align-self: flex-start; /* Override the alignment for this item. */
+    margin-top: auto; /* Use leftover space to line up the links at the bottom of their cards. */
+} /* End of this rule. */
 
 /* ========================================
    Contact
    ======================================== */
 
-.contact {
-    display: grid;
-    gap: 2.5rem;
-}
+.contact { /* Lay out the contact details and form. */
+    display: grid; /* Use Grid to line up these items. */
+    gap: 2.5rem; /* Leave a little room between items. */
+} /* End of this rule. */
 
-.contact__address {
-    padding-left: 1rem;
-    border-left: 0.25rem solid var(--color-accent);
-    font-style: normal;
-}
+.contact__address { /* Style the contact address. */
+    padding-left: 1rem; /* Leave space between the stripe and address text. */
+    border-left: 0.25rem solid var(--color-accent); /* Add an accent stripe to the left edge. */
+    font-style: normal; /* Use upright text for the address. */
+} /* End of this rule. */
 
-.contact-form {
-    padding: 1.5rem;
-    background-color: var(--color-surface);
-    border-radius: var(--radius-large);
-}
+.contact-form { /* Style the panel around the form. */
+    padding: 1.5rem; /* Leave room between the text and the edge. */
+    background-color: var(--color-surface); /* Use the light green tint to set this area apart. */
+    border-radius: var(--radius-large); /* Soften the corners with the shared radius. */
+} /* End of this rule. */
 
-.contact-form__heading {
-    color: var(--color-primary-dark);
-}
+.contact-form__heading { /* Style the form heading. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+} /* End of this rule. */
 
-.contact-form__instructions {
-    font-size: 0.9rem;
-}
+.contact-form__instructions { /* Style the required-field note. */
+    font-size: 0.9rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
-.contact-form__group {
-    margin-bottom: 1.25rem;
-}
+.contact-form__group { /* Separate each field and its related text. */
+    margin-bottom: 1.25rem; /* Leave room before the next item. */
+} /* End of this rule. */
 
-.contact-form__label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-weight: 700;
-}
+.contact-form__label { /* Make field labels easy to scan. */
+    display: block; /* Start this on its own line. */
+    margin-bottom: 0.35rem; /* Leave room before the next item. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
-.contact-form__input {
-    border-color: #859b90;
-}
+.contact-form__input { /* Style input and dropdown borders. */
+    border-color: #859b90; /* Make the form control border easier to see. */
+} /* End of this rule. */
 
-.contact-form__button {
-    width: 100%;
-}
+.contact-form__button { /* Size the submit button. */
+    width: 100%; /* Make the button easier to tap by using the full form width. */
+} /* End of this rule. */
 
 /* ========================================
    FAQ
    ======================================== */
 
-.faq {
-    max-width: 55rem;
-}
+.faq { /* Keep the FAQ at a readable width. */
+    max-width: 55rem; /* Keep FAQ answers from stretching too wide. */
+} /* End of this rule. */
 
-.faq__list {
-    display: grid;
-    gap: 1rem;
-}
+.faq__list { /* Space the FAQ items evenly. */
+    display: grid; /* Use Grid to line up these items. */
+    gap: 1rem; /* Leave a little room between items. */
+} /* End of this rule. */
 
-.faq__item {
-    overflow: hidden;
-    background-color: var(--color-background);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-small);
-}
+.faq__item { /* Style each expandable FAQ panel. */
+    overflow: hidden; /* Keep the content inside the rounded corners. */
+    background-color: var(--color-background); /* Keep the background white. */
+    border: 0.0625rem solid var(--color-border); /* Draw a border around the panel. */
+    border-radius: var(--radius-small); /* Soften the corners with the shared radius. */
+} /* End of this rule. */
 
-.faq__question {
-    padding: 1rem 1.25rem;
-    color: var(--color-primary-dark);
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-}
+.faq__question { /* Style the clickable question. */
+    padding: 1rem 1.25rem; /* Leave room between the text and the edge. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-size: 1.05rem; /* Give this text a size that fits its role. */
+    font-weight: 700; /* Give this text a little more weight. */
+    cursor: pointer; /* Show a hand cursor over the clickable question. */
+} /* End of this rule. */
 
-.faq__question:hover {
-    background-color: #e8f0eb;
-}
+.faq__question:hover { /* Highlight a question when hovered. */
+    background-color: #e8f0eb; /* Tint the question while the pointer is over it. */
+} /* End of this rule. */
 
-.faq__answer {
-    padding: 0 1.25rem 1rem;
-}
+.faq__answer { /* Give the answer some inner space. */
+    padding: 0 1.25rem 1rem; /* Leave room between the text and the edge. */
+} /* End of this rule. */
 
-.faq__answer p {
-    margin: 0;
-}
+.faq__answer p { /* Reset the answer paragraph's margin. */
+    margin: 0; /* Remove the browser's default outer spacing. */
+} /* End of this rule. */
 
 /* ========================================
    Footer
    ======================================== */
 
-.site-footer {
-    padding-block: 2rem;
-    color: var(--color-text-light);
-    background-color: var(--color-primary-dark);
-}
+.site-footer { /* Style the site footer. */
+    padding-block: 2rem; /* Add breathing room above and below the content. */
+    color: var(--color-text-light); /* Use white text against the darker background. */
+    background-color: var(--color-primary-dark); /* Use the dark green background. */
+} /* End of this rule. */
 
-.site-footer__content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
-}
+.site-footer__content { /* Lay out the footer text. */
+    display: flex; /* Use Flexbox to keep these items together and aligned. */
+    flex-direction: column; /* Stack the items vertically. */
+    gap: 0.5rem; /* Leave a little room between items. */
+    text-align: center; /* Centre the text in the available space. */
+} /* End of this rule. */
 
-.site-footer__branding,
-.site-footer__copyright {
-    margin: 0;
-}
+.site-footer__branding, /* Style the footer branding. */
+.site-footer__copyright { /* Share the paragraph spacing for the copyright line. */
+    margin: 0; /* Remove the browser's default outer spacing. */
+} /* End of this rule. */
 
-.site-footer__branding {
-    font-weight: 700;
-}
+.site-footer__branding { /* Style the footer branding. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
 /* ========================================
    Breakpoint 1: tablets and larger
    ======================================== */
 
 /* At tablet widths, place navigation and related content side by side. */
-@media (min-width: 48rem) {
-    .site-nav {
-        flex-direction: row;
-        justify-content: space-between;
-    }
+@media (min-width: 48rem) { /* These changes kick in on tablets and wider screens. */
+    .site-nav { /* Lay out the brand and navigation links. */
+        flex-direction: row; /* Set the items side by side. */
+        justify-content: space-between; /* Spread the items apart to use the full row. */
+    } /* End of this rule. */
 
-    .hero {
-        min-height: 75vh;
-    }
+    .hero { /* Lay out the opening section. */
+        min-height: 75vh; /* Let the hero fill most of the first screen. */
+    } /* End of this rule. */
 
-    .about {
-        grid-template-columns: 2fr 1fr;
-        align-items: center;
-    }
+    .about { /* Lay out the About text and note. */
+        grid-template-columns: 2fr 1fr; /* Give the About text more space than the side note. */
+        align-items: center; /* Centre the items across the row or column. */
+    } /* End of this rule. */
 
-    .trail-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .trail-grid { /* Lay out the trail cards. */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Fit two equal trail cards across the row. */
+    } /* End of this rule. */
 
-    .contact {
-        grid-template-columns: 1fr 1.25fr;
-        align-items: start;
-    }
+    .contact { /* Lay out the contact details and form. */
+        grid-template-columns: 1fr 1.25fr; /* Give the form a little more room than the contact details. */
+        align-items: start; /* Line the items up at the start. */
+    } /* End of this rule. */
 
-    .contact-form__button {
-        width: auto;
-    }
+    .contact-form__button { /* Size the submit button. */
+        width: auto; /* On wider screens, make the button only as wide as it needs to be. */
+    } /* End of this rule. */
 
-    .site-footer__content {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-    }
-}
+    .site-footer__content { /* Lay out the footer text. */
+        flex-direction: row; /* Set the items side by side. */
+        justify-content: space-between; /* Spread the items apart to use the full row. */
+        text-align: left; /* Line the text up on the left. */
+    } /* End of this rule. */
+} /* End of this breakpoint. */
 
 /* ========================================
    Breakpoint 2: desktops and larger
    ======================================== */
 
 /* At desktop widths, show three trail columns and increase spacing. */
-@media (min-width: 64rem) {
-    .site-nav {
-        padding-block: 1.25rem;
-    }
+@media (min-width: 64rem) { /* These changes kick in on desktop-sized screens. */
+    .site-nav { /* Lay out the brand and navigation links. */
+        padding-block: 1.25rem; /* Add breathing room above and below the content. */
+    } /* End of this rule. */
 
-    .site-nav__list {
-        gap: 2rem;
-    }
+    .site-nav__list { /* Arrange the navigation links. */
+        gap: 2rem; /* Leave a little room between items. */
+    } /* End of this rule. */
 
-    .hero__text {
-        font-size: 1.2rem;
-    }
+    .hero__text { /* Keep the opening description easy to read. */
+        font-size: 1.2rem; /* Give this text a size that fits its role. */
+    } /* End of this rule. */
 
-    .content-section {
-        padding-block: 6rem;
-    }
+    .content-section { /* Apply shared section spacing. */
+        padding-block: 6rem; /* Add breathing room above and below the content. */
+    } /* End of this rule. */
 
-    .trail-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .trail-grid { /* Lay out the trail cards. */
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* Fit three equal trail cards across the row. */
+    } /* End of this rule. */
 
-    .trail-card {
-        padding: 2rem;
-        transition:
-            transform 180ms ease,
-            box-shadow 180ms ease;
-    }
+    .trail-card { /* Style and arrange the contents of each trail card. */
+        padding: 2rem; /* Leave room between the text and the edge. */
+        transition: /* Set which changes animate and how quickly. */
+            transform 180ms ease, /* Animate the card's movement over 180 milliseconds. */
+            box-shadow 180ms ease; /* Animate the shadow over the same duration. */
+    } /* End of this rule. */
 
-    .trail-card:hover {
-        transform: translateY(-0.35rem);
-        box-shadow: 0 0.75rem 1.75rem rgb(23 56 45 / 18%);
-    }
+    .trail-card:hover { /* Lift the card and deepen its shadow on hover. */
+        transform: translateY(-0.35rem); /* Lift the card slightly when hovered. */
+        box-shadow: 0 0.75rem 1.75rem rgb(23 56 45 / 18%); /* Give the card a bit of depth. */
+    } /* End of this rule. */
 
-    .contact-form {
-        padding: 2rem;
-    }
-}
+    .contact-form { /* Style the panel around the form. */
+        padding: 2rem; /* Leave room between the text and the edge. */
+    } /* End of this rule. */
+} /* End of this breakpoint. */
 
 /* Respect reduced-motion accessibility preferences */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+@media (prefers-reduced-motion: reduce) { /* Respect the visitor's reduced motion setting. */
+    html { /* Scrolling settings for the whole page. */
+        scroll-behavior: auto; /* Skip smooth scrolling when the visitor asks for less motion. */
+    } /* End of this rule. */
 
-    .trail-card {
-        transition: none;
-    }
-}
+    .trail-card { /* Style and arrange the contents of each trail card. */
+        transition: none; /* Let the card change without animation. */
+    } /* End of this rule. */
+} /* End of this breakpoint. */
 /* Part 2: form validation */
 
-.contact-form__error {
-    margin: 0.35rem 0 0;
-    color: #a51d18;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
+.contact-form__error { /* Style the message under an invalid field. */
+    margin: 0.35rem 0 0; /* Set the spacing around this text. */
+    color: #a51d18; /* Use dark red for error text. */
+    font-size: 0.9rem; /* Give this text a size that fits its role. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
-.contact-form__help {
-    margin: 0.35rem 0 0;
-    color: #46594f;
-    font-size: 0.9rem;
-}
+.contact-form__help { /* Style the text that explains the message limit. */
+    margin: 0.35rem 0 0; /* Set the spacing around this text. */
+    color: #46594f; /* Use a quieter colour for supporting text. */
+    font-size: 0.9rem; /* Give this text a size that fits its role. */
+} /* End of this rule. */
 
 /* Match the accessibility state set by JavaScript, without adding another CSS class. */
-.contact-form__input[aria-invalid="true"] {
-    border: 0.125rem solid #a51d18;
-}
+.contact-form__input[aria-invalid="true"] { /* Show a red border when the script flags an invalid field. */
+    border: 0.125rem solid #a51d18; /* Give invalid fields a thicker red border. */
+} /* End of this rule. */
 
 /* Keep the live region present when empty so assistive technology can detect updates. */
-.contact-form__status {
-    min-height: 1.75rem;
-    margin-bottom: 1rem;
-    color: var(--color-primary-dark);
-    font-weight: 700;
-}
+.contact-form__status { /* Give form errors and confirmation messages a place to appear. */
+    min-height: 1.75rem; /* Leave space for feedback even before a message appears. */
+    margin-bottom: 1rem; /* Leave room before the next item. */
+    color: var(--color-primary-dark); /* Use the darker green for this text. */
+    font-weight: 700; /* Give this text a little more weight. */
+} /* End of this rule. */
 
-.contact-form__status--error {
-    color: #a51d18;
-}
+.contact-form__status--error { /* Show the summary in red while there are errors. */
+    color: #a51d18; /* Use dark red for error text. */
+} /* End of this rule. */
