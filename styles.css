@@ -500,3 +500,32 @@ section { /* Give section links room to land. */
 .contact-form__status--error { /* Show the summary in red while there are errors. */
     color: #a51d18; /* Use dark red for error text. */
 } /* End of this rule. */
+
+/* Part 3: the map and weather fit one column on phones and two on larger screens. */
+.map-section-label { color: var(--color-primary); }
+.map-panels { display: grid; gap: 1rem; }
+.map-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); }
+.map-panel h3 { color: var(--color-primary-dark); font-size: 1.25rem; }
+.map-panel > :last-child { margin-bottom: 0; }
+.trail-note { margin-top: 1rem; }
+
+/* Both the preview and the iframe fill the same space, so loading the map won't shift the page. */
+.map-view { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-small); background: #dae8de; }
+.map-view img, .map-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.map-view img { object-fit: cover; }
+#map-weather [hidden] { display: none !important; }
+.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+.map-button { padding: .55rem .9rem; border: 1px solid var(--color-primary-dark); border-radius: var(--radius-small); background: var(--color-primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.map-button:hover { background: var(--color-primary-dark); }
+.map-button:disabled { opacity: .75; cursor: wait; }
+.map-note, .map-status { font-size: .9rem; }
+.map-status { min-height: 1.5em; margin-top: .75rem; color: var(--color-primary); }
+.map-status.is-error { color: #a51d18; }
+.weather-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; }
+.weather-grid div { padding: .6rem; border-radius: var(--radius-small); background: #fff; }
+.weather-grid dt { font-size: .85rem; }
+.weather-grid dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 52rem) {
+    .map-panels { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+}

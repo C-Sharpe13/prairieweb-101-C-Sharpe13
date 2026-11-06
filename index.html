@@ -9,9 +9,10 @@
      content: The rules start inside this quoted value.
      default-src: Use files from this site unless a rule below says otherwise.
      script-src: Run JavaScript from this site, but not scripts written into the page.
-     style-src: Load our own styles and this specific Bootstrap file.
+     style-src: Load local styles, including the trimmed Bootstrap file.
      img-src: Allow site images and small embedded icons, like the dropdown arrow.
-     connect-src: Don't let scripts send network requests.
+     connect-src: Allow local requests; Open-Meteo is the only external API.
+     frame-src: Only the OpenStreetMap embed can load in a frame.
      object-src: Don't load browser plug-in content.
      base-uri: Keep any base URL on the same site.
      form-action: The browser shouldn't send the form anywhere.
@@ -23,9 +24,10 @@
     content="
         default-src 'self';
         script-src 'self';
-        style-src 'self' https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css;
+        style-src 'self';
         img-src 'self' data:;
-        connect-src 'none';
+        connect-src 'self' https://api.open-meteo.com/v1/forecast;
+        frame-src https://www.openstreetmap.org/export/embed.html;
         object-src 'none';
         base-uri 'self';
         form-action 'none';
@@ -37,26 +39,22 @@
          content: This is the description search engines can use.
     -->
     <meta name="description"
-          content="Explore scenic hiking trails, learn about Explore Alberta Trails, and contact our outdoor team.">
+          content="Explore Alberta hiking trails, find the Lake Minnewanka trailhead map, check current weather estimates, or send a trail enquiry.">
     <meta name="author" content="Explore Alberta Trails"><!-- Credit Explore Alberta Trails as the author. -->
-    <meta name="robots" content="index, follow"><!-- Let search engines find the page and follow its links. -->
+    <meta name="robots" content="index, follow, max-snippet:-1"><!-- Let search engines find the page and follow its links. -->
     <meta name="theme-color" content="#234f3f"><!-- Use the site's green in browsers that support a theme colour. -->
 
-    <title>Explore Alberta Trails | Explore Local Trails</title><!-- This is the title visitors see on the browser tab. -->
 
-    <!-- Load just the Bootstrap stylesheet. The page doesn't need Bootstrap JavaScript.
-         href: This points to the resource or destination we're linking to.
-         rel: Tell the browser to use this link as CSS.
-         integrity: The browser checks this hash before it uses the downloaded file.
-         crossorigin: Fetch the CDN file without sending credentials.
-         Tag ending: Finish the opening tag.
-    -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-        crossorigin="anonymous"
-    >
+    <meta name="referrer" content="no-referrer"><!-- Don't send this page's URL to external services. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Explore Alberta Trails | Map &amp; Live Weather">
+    <meta property="og:description" content="Explore Alberta trails, find the Lake Minnewanka trailhead, and check current weather estimates before heading out.">
+    <meta property="og:site_name" content="Explore Alberta Trails">
+    <meta property="og:locale" content="en_CA">
+
+    <title>Explore Alberta Trails | Map &amp; Live Weather</title><!-- This is the title visitors see on the browser tab. -->
+
+    <link rel="stylesheet" href="bootstrap.used.min.css"><!-- Keep only the Bootstrap rules this page uses. -->
 
     <link rel="stylesheet" href="styles.css"><!-- Our stylesheet comes last so its rules can override Bootstrap's. -->
 </head><!-- End the head. -->
@@ -85,6 +83,9 @@
                 <li class="site-nav__item"><!-- Add one item to the navigation list. -->
                     <a class="site-nav__link" href="#trails">Trails</a><!-- Go to the matching section without leaving this page. -->
                 </li><!-- End the navigation item. -->
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="#map-weather">Map &amp; Weather</a><!-- Jump to the map and weather section. -->
+                </li>
                 <li class="site-nav__item"><!-- Add one item to the navigation list. -->
                     <a class="site-nav__link" href="#contact">Contact Us</a><!-- Go to the matching section without leaving this page. -->
                 </li><!-- End the navigation item. -->
@@ -278,6 +279,61 @@
                 </div><!-- End of this group. -->
             </div><!-- End of this group. -->
         </section><!-- End the section. -->
+
+        <section class="content-section content-section--light" id="map-weather" aria-labelledby="map-weather-heading">
+            <div class="container">
+                <p class="section-label map-section-label">Banff National Park · Alberta</p>
+                <h2 class="section-heading" id="map-weather-heading">Trailhead Map &amp; Live Weather</h2>
+                <p class="section-introduction">Find the Lake Minnewanka Day-use Area, the starting point for the Stewart Canyon trail. Check the map and current weather estimates before you leave.</p>
+
+                <div class="map-panels">
+                    <section class="map-panel" aria-labelledby="map-heading">
+                        <h3 id="map-heading">Lake Minnewanka trailhead map</h3>
+                        <p>The day-use area is on Lake Minnewanka Road, about 10 km northeast of downtown Banff.</p>
+                        <div class="map-view" id="map-view">
+                            <img id="map-preview" src="images/minnewanka-preview.svg" width="640" height="400" loading="lazy" decoding="async" alt="">
+                            <!-- Nothing is requested from OpenStreetMap until this template is inserted. -->
+                            <template id="map-template">
+                                <iframe class="map-frame"
+                                    title="OpenStreetMap of the Lake Minnewanka Day-use Area"
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=-115.517%2C51.232%2C-115.470%2C51.260&amp;layer=mapnik&amp;marker=51.24746%2C-115.49527"
+                                    width="640" height="400" loading="lazy" referrerpolicy="no-referrer"
+                                    sandbox="allow-scripts"></iframe>
+                            </template>
+                        </div>
+                        <div class="map-actions">
+                            <button id="map-toggle" class="map-button" type="button" aria-controls="map-view" aria-expanded="false" hidden>Load interactive map</button>
+                            <a href="https://www.openstreetmap.org/?mlat=51.24746&amp;mlon=-115.49527#map=15/51.24746/-115.49527" rel="noreferrer">Open map on OpenStreetMap</a>
+                        </div>
+                        <p class="map-note">Loading the interactive map connects to OpenStreetMap. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>.</p>
+                    </section>
+
+                    <section class="map-panel" aria-labelledby="weather-heading">
+                        <h3 id="weather-heading">Current weather near the trailhead</h3>
+                        <p>Request a weather estimate from Open-Meteo. The request uses the trailhead coordinates and does not ask for your location.</p>
+                        <button id="weather-button" class="map-button" type="button" aria-controls="weather-result" hidden>Check live weather</button>
+                        <p class="map-status" id="weather-status" role="status" aria-live="polite">Weather is available on request.</p>
+                        <div id="weather-result" hidden>
+                            <dl class="weather-grid">
+                                <div><dt>Temperature</dt><dd id="temperature"></dd></div>
+                                <div><dt>Feels like</dt><dd id="apparent-temperature"></dd></div>
+                                <div><dt>Wind speed</dt><dd id="wind-speed"></dd></div>
+                                <div><dt>Precipitation</dt><dd id="precipitation"></dd></div>
+                            </dl>
+                            <p class="map-note">Model time: <time id="weather-time"></time> Mountain Time</p>
+                        </div>
+                        <noscript><p>Live updates need JavaScript. Use the weather forecast link below instead.</p></noscript>
+                        <p class="map-note">Weather data from <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> (CC BY 4.0). These are model estimates, not measurements at the trailhead.</p>
+                        <p><a href="https://weather.gc.ca/en/location/index.html?coords=51.178,-115.571" rel="noreferrer">Check the official Banff weather forecast</a></p>
+                    </section>
+                </div>
+
+                <aside class="map-panel trail-note" aria-labelledby="trail-note-heading">
+                    <h3 id="trail-note-heading">Before heading out</h3>
+                    <p>Weather alone doesn’t tell you whether the trail is open or safe. Check <a href="https://parks.canada.ca/pn-np/ab/banff/activ/randonnee-hiking" rel="noreferrer">Parks Canada’s Banff trail information</a> for route details and current advisories.</p>
+                </aside>
+            </div>
+        </section>
 
         <!-- Group the contact details and form in one section.
              class: These classes give the element its look and layout.
@@ -551,5 +607,6 @@
         </div><!-- End of this group. -->
     </footer><!-- End the footer. -->
     <script type="module" src="js/script.js"></script><!-- Load the script that checks the form and logs valid submissions. -->
+    <script type="module" src="js/map.js"></script><!-- Load the map and weather controls. -->
 </body><!-- End the body. -->
 </html><!-- End the html. -->
