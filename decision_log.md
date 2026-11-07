@@ -14,10 +14,10 @@ After opt-in, [OpenStreetMap and its delivery providers](https://osmfoundation.o
 
 ## Performance
 
-PurgeCSS 8.0.0 filtered Bootstrap 5.3.8 against the page's HTML. The local MIT-licensed subset is 11,928 bytes versus 232,111 bytes for the original minified CSS (about 95% smaller, before compression). The hero is a CSS gradient, so there was no raster image to convert. A 1,147-byte responsive SVG previews the map; the preview and iframe share an aspect ratio to avoid layout shift.
+PurgeCSS 8.0.0 filtered Bootstrap 5.3.8 against the page's HTML. The local MIT-licensed subset is 11,928 bytes versus 232,111 bytes for the original minified CSS (about 95% smaller, before compression). The hero is a CSS gradient, so there was no raster image to convert. A small responsive SVG previews the map; the preview and iframe share an aspect ratio to avoid layout shift.
 
-Lighthouse 13.6.0, Mobile, local HTTP, initial load before opt-in: **100 Performance / 100 SEO** in all three runs. Median LCP was 1.35 seconds and CLS was 0. The live map and weather were verified separately.
+Lighthouse 13.6.0, Mobile, serving the main folder as the site root over local HTTP, initial load before opt-in: **100 Performance / 100 SEO** in all three runs. Median LCP was 1.35 seconds and CLS was 0. The live map and weather were verified separately.
 
 ## SEO and AIO
 
-Updated the document title, meta name="description", and meta name="robots" (index, follow, max-snippet:-1). Added og:type, og:title, og:description, og:site_name, and og:locale. Added robots.txt to allow crawling. No AI-only meta tags were added: [Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) calls for normal SEO fundamentals. The trailhead name, route context, and source links are readable in HTML without JavaScript.
+Updated the document title, meta name="description", and meta name="robots" (index, follow, max-snippet:-1). Added og:type, og:title, og:description, og:site_name, and og:locale. No AI-only meta tags were added: [Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) calls for normal SEO fundamentals. The trailhead name, route context, and source links are readable in HTML without JavaScript.

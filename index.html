@@ -41,16 +41,16 @@
     <meta name="description"
           content="Explore Alberta hiking trails, find the Lake Minnewanka trailhead map, check current weather estimates, or send a trail enquiry.">
     <meta name="author" content="Explore Alberta Trails"><!-- Credit Explore Alberta Trails as the author. -->
-    <meta name="robots" content="index, follow, max-snippet:-1"><!-- Let search engines find the page and follow its links. -->
+    <meta name="robots" content="index, follow, max-snippet:-1"><!-- Let search engines index the page and choose the length of the preview. -->
     <meta name="theme-color" content="#234f3f"><!-- Use the site's green in browsers that support a theme colour. -->
 
 
     <meta name="referrer" content="no-referrer"><!-- Don't send this page's URL to external services. -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Explore Alberta Trails | Map &amp; Live Weather">
-    <meta property="og:description" content="Explore Alberta trails, find the Lake Minnewanka trailhead, and check current weather estimates before heading out.">
-    <meta property="og:site_name" content="Explore Alberta Trails">
-    <meta property="og:locale" content="en_CA">
+    <meta property="og:type" content="website"><!-- Tell link previews this is a website. -->
+    <meta property="og:title" content="Explore Alberta Trails | Map &amp; Live Weather"><!-- Give the shared link a title that mentions the map and weather. -->
+    <meta property="og:description" content="Explore Alberta trails, find the Lake Minnewanka trailhead, and check current weather estimates before heading out."><!-- Give link previews a short description of what visitors can do here. -->
+    <meta property="og:site_name" content="Explore Alberta Trails"><!-- Show the site name alongside the preview. -->
+    <meta property="og:locale" content="en_CA"><!-- Set the preview language to Canadian English. -->
 
     <title>Explore Alberta Trails | Map &amp; Live Weather</title><!-- This is the title visitors see on the browser tab. -->
 
@@ -83,9 +83,9 @@
                 <li class="site-nav__item"><!-- Add one item to the navigation list. -->
                     <a class="site-nav__link" href="#trails">Trails</a><!-- Go to the matching section without leaving this page. -->
                 </li><!-- End the navigation item. -->
-                <li class="site-nav__item">
+                <li class="site-nav__item"><!-- Add Map & Weather to the menu without creating another page. -->
                     <a class="site-nav__link" href="#map-weather">Map &amp; Weather</a><!-- Jump to the map and weather section. -->
-                </li>
+                </li><!-- Finish this item in the main menu. -->
                 <li class="site-nav__item"><!-- Add one item to the navigation list. -->
                     <a class="site-nav__link" href="#contact">Contact Us</a><!-- Go to the matching section without leaving this page. -->
                 </li><!-- End the navigation item. -->
@@ -280,60 +280,67 @@
             </div><!-- End of this group. -->
         </section><!-- End the section. -->
 
-        <section class="content-section content-section--light" id="map-weather" aria-labelledby="map-weather-heading">
-            <div class="container">
-                <p class="section-label map-section-label">Banff National Park · Alberta</p>
-                <h2 class="section-heading" id="map-weather-heading">Trailhead Map &amp; Live Weather</h2>
-                <p class="section-introduction">Find the Lake Minnewanka Day-use Area, the starting point for the Stewart Canyon trail. Check the map and current weather estimates before you leave.</p>
+        <section class="content-section content-section--light" id="map-weather" aria-labelledby="map-weather-heading"><!-- Give Map & Weather its own section and a place the menu can jump to. -->
+            <div class="container"><!-- Keep this section lined up with the rest of the page. -->
+                <p class="section-label map-section-label">Banff National Park · Alberta</p><!-- Tell visitors which park and province the map covers. -->
+                <h2 class="section-heading" id="map-weather-heading">Trailhead Map &amp; Live Weather</h2><!-- This heading also names the section for screen readers. -->
+                <p class="section-introduction">Find the Lake Minnewanka Day-use Area, the starting point for the Stewart Canyon trail. Check the map and current weather estimates before you leave.</p><!-- Say which trailhead the tools cover and why someone might use them. -->
 
-                <div class="map-panels">
-                    <section class="map-panel" aria-labelledby="map-heading">
-                        <h3 id="map-heading">Lake Minnewanka trailhead map</h3>
-                        <p>The day-use area is on Lake Minnewanka Road, about 10 km northeast of downtown Banff.</p>
-                        <div class="map-view" id="map-view">
-                            <img id="map-preview" src="images/minnewanka-preview.svg" width="640" height="400" loading="lazy" decoding="async" alt="">
+                <div class="map-panels"><!-- Stack the two panels on phones and put them side by side on wider screens. -->
+                    <section class="map-panel" aria-labelledby="map-heading"><!-- Keep the map and its controls together under the map heading. -->
+                        <h3 id="map-heading">Lake Minnewanka trailhead map</h3><!-- Name the map so visitors know which trailhead they're looking at. -->
+                        <p>The day-use area is on Lake Minnewanka Road, about 10 km northeast of downtown Banff.</p><!-- Give directions even before the map is loaded. -->
+                        <div class="map-view" id="map-view"><!-- Reserve the same space for the preview and the live map. -->
+                            <img id="map-preview" src="images/minnewanka-preview.svg" width="640" height="400" loading="lazy" decoding="async" alt=""><!-- Show a small local illustration while the live map is off. It needs no alt text because it's decorative. -->
                             <!-- Nothing is requested from OpenStreetMap until this template is inserted. -->
-                            <template id="map-template">
+                            <template id="map-template"><!-- Keep the iframe in a template so it won't load until someone clicks. -->
+                                <!-- The map-frame class fits the iframe into the preview box.
+                                     title: Describe the map for visitors using a screen reader.
+                                     src: Open the OSM export view with the trailhead marker and map bounds.
+                                     width and height: Give the frame a starting size. Lazy loading delays the
+                                     request until the frame is near the screen. No referrer is sent.
+                                     sandbox: Let the map run scripts while keeping other privileges restricted.
+                                -->
                                 <iframe class="map-frame"
                                     title="OpenStreetMap of the Lake Minnewanka Day-use Area"
                                     src="https://www.openstreetmap.org/export/embed.html?bbox=-115.517%2C51.232%2C-115.470%2C51.260&amp;layer=mapnik&amp;marker=51.24746%2C-115.49527"
                                     width="640" height="400" loading="lazy" referrerpolicy="no-referrer"
                                     sandbox="allow-scripts"></iframe>
-                            </template>
-                        </div>
-                        <div class="map-actions">
-                            <button id="map-toggle" class="map-button" type="button" aria-controls="map-view" aria-expanded="false" hidden>Load interactive map</button>
-                            <a href="https://www.openstreetmap.org/?mlat=51.24746&amp;mlon=-115.49527#map=15/51.24746/-115.49527" rel="noreferrer">Open map on OpenStreetMap</a>
-                        </div>
-                        <p class="map-note">Loading the interactive map connects to OpenStreetMap. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>.</p>
-                    </section>
+                            </template><!-- End the template. The live map still hasn't been requested. -->
+                        </div><!-- End the box that holds the illustration or map. -->
+                        <div class="map-actions"><!-- Keep the two ways of opening the map together. -->
+                            <button id="map-toggle" class="map-button" type="button" aria-controls="map-view" aria-expanded="false" hidden>Load interactive map</button><!-- Start with the map closed. JavaScript shows the button and updates its open state. -->
+                            <a href="https://www.openstreetmap.org/?mlat=51.24746&amp;mlon=-115.49527#map=15/51.24746/-115.49527" rel="noreferrer">Open map on OpenStreetMap</a><!-- Offer a regular map link for visitors who can't or don't want to use the embed. -->
+                        </div><!-- End the group of map controls. -->
+                        <p class="map-note">Loading the interactive map connects to OpenStreetMap. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>.</p><!-- Tell visitors which service they'll contact and credit the map contributors. -->
+                    </section><!-- End the map panel. -->
 
-                    <section class="map-panel" aria-labelledby="weather-heading">
-                        <h3 id="weather-heading">Current weather near the trailhead</h3>
-                        <p>Request a weather estimate from Open-Meteo. The request uses the trailhead coordinates and does not ask for your location.</p>
-                        <button id="weather-button" class="map-button" type="button" aria-controls="weather-result" hidden>Check live weather</button>
-                        <p class="map-status" id="weather-status" role="status" aria-live="polite">Weather is available on request.</p>
-                        <div id="weather-result" hidden>
-                            <dl class="weather-grid">
-                                <div><dt>Temperature</dt><dd id="temperature"></dd></div>
-                                <div><dt>Feels like</dt><dd id="apparent-temperature"></dd></div>
-                                <div><dt>Wind speed</dt><dd id="wind-speed"></dd></div>
-                                <div><dt>Precipitation</dt><dd id="precipitation"></dd></div>
-                            </dl>
-                            <p class="map-note">Model time: <time id="weather-time"></time> Mountain Time</p>
-                        </div>
-                        <noscript><p>Live updates need JavaScript. Use the weather forecast link below instead.</p></noscript>
-                        <p class="map-note">Weather data from <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> (CC BY 4.0). These are model estimates, not measurements at the trailhead.</p>
-                        <p><a href="https://weather.gc.ca/en/location/index.html?coords=51.178,-115.571" rel="noreferrer">Check the official Banff weather forecast</a></p>
-                    </section>
-                </div>
+                    <section class="map-panel" aria-labelledby="weather-heading"><!-- Keep the weather controls and readings together under their own heading. -->
+                        <h3 id="weather-heading">Current weather near the trailhead</h3><!-- Make clear that these readings are for the area near the trailhead. -->
+                        <p>Request a weather estimate from Open-Meteo. The request uses the trailhead coordinates and does not ask for your location.</p><!-- Explain what gets sent before visitors request the weather. -->
+                        <button id="weather-button" class="map-button" type="button" aria-controls="weather-result" hidden>Check live weather</button><!-- Show this button only if JavaScript is ready to handle the request. -->
+                        <p class="map-status" id="weather-status" role="status" aria-live="polite">Weather is available on request.</p><!-- Let screen readers announce status changes without interrupting the visitor. -->
+                        <div id="weather-result" hidden><!-- Keep the panel hidden until the request returns usable data. -->
+                            <dl class="weather-grid"><!-- Pair each weather reading with its label. -->
+                                <div><dt>Temperature</dt><dd id="temperature"></dd></div><!-- Leave a spot for the air temperature in degrees Celsius. -->
+                                <div><dt>Feels like</dt><dd id="apparent-temperature"></dd></div><!-- Leave a spot for the apparent temperature. -->
+                                <div><dt>Wind speed</dt><dd id="wind-speed"></dd></div><!-- Leave a spot for wind speed in kilometres per hour. -->
+                                <div><dt>Precipitation</dt><dd id="precipitation"></dd></div><!-- Leave a spot for precipitation in millimetres. -->
+                            </dl><!-- End the list of readings. -->
+                            <p class="map-note">Model time: <time id="weather-time"></time> Mountain Time</p><!-- Fill in the model time after a successful request so visitors know when the estimate applies. -->
+                        </div><!-- End the results panel. -->
+                        <noscript><p>Live updates need JavaScript. Use the weather forecast link below instead.</p></noscript><!-- Point visitors to the forecast link if JavaScript is off. -->
+                        <p class="map-note">Weather data from <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> (CC BY 4.0). These are model estimates, not measurements at the trailhead.</p><!-- Credit Open-Meteo and explain that these numbers are estimates. -->
+                        <p><a href="https://weather.gc.ca/en/location/index.html?coords=51.178,-115.571" rel="noreferrer">Check the official Banff weather forecast</a></p><!-- Keep an official forecast link available even if the live request fails. -->
+                    </section><!-- End the weather panel. -->
+                </div><!-- End the two-panel layout. -->
 
-                <aside class="map-panel trail-note" aria-labelledby="trail-note-heading">
-                    <h3 id="trail-note-heading">Before heading out</h3>
-                    <p>Weather alone doesn’t tell you whether the trail is open or safe. Check <a href="https://parks.canada.ca/pn-np/ab/banff/activ/randonnee-hiking" rel="noreferrer">Parks Canada’s Banff trail information</a> for route details and current advisories.</p>
-                </aside>
-            </div>
-        </section>
+                <aside class="map-panel trail-note" aria-labelledby="trail-note-heading"><!-- Put the trail information in a separate note under the tools. -->
+                    <h3 id="trail-note-heading">Before heading out</h3><!-- Give the trip-planning note a heading. -->
+                    <p>Weather alone doesn’t tell you whether the trail is open or safe. Check <a href="https://parks.canada.ca/pn-np/ab/banff/activ/randonnee-hiking" rel="noreferrer">Parks Canada’s Banff trail information</a> for route details and current advisories.</p><!-- Point visitors to Parks Canada for trail access and advisories. -->
+                </aside><!-- End the trip-planning note. -->
+            </div><!-- End the section's width container. -->
+        </section><!-- End the Map & Weather section. -->
 
         <!-- Group the contact details and form in one section.
              class: These classes give the element its look and layout.

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
-    <rect width="640" height="400" fill="#e1ece1"/>
-    <g fill="none" stroke="#b8ccba" stroke-width="2" opacity=".8">
-        <path d="M-20 62C104 35 148 104 232 112S359 74 420 20M-20 90C94 66 134 135 227 141S378 100 452 22M-20 118C94 99 126 165 222 172S396 125 483 22M-20 147C90 126 131 196 221 203S407 155 516 21"/>
-        <path d="M-15 247c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17M-15 276c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17M-15 305c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17"/>
-    </g>
-    <path d="M662 75c-98 15-145 27-203 59s-93 29-140 33c-40 4-64 30-49 48 16 19 58 13 104 9 50-3 107 15 161 5 49-9 91-26 127-39z" fill="#6fa9a4"/>
-    <path d="M-10 254c91-11 148-15 203-57 28-22 48-28 85-26" fill="none" stroke="#346c57" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 10"/>
-    <path d="M292 140a22 22 0 0 0-22 22c0 17 22 38 22 38s22-21 22-38a22 22 0 0 0-22-22z" fill="#234f3f" stroke="#fff" stroke-width="3"/>
-    <circle cx="292" cy="162" r="6" fill="#e9b44c"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400"><!-- Use a fixed drawing area so the preview scales cleanly on any screen. -->
+    <rect width="640" height="400" fill="#e1ece1"/><!-- Fill the whole image with a light green background. -->
+    <g fill="none" stroke="#b8ccba" stroke-width="2" opacity=".8"><!-- Draw the contour lines together so they share one soft colour. -->
+        <path d="M-20 62C104 35 148 104 232 112S359 74 420 20M-20 90C94 66 134 135 227 141S378 100 452 22M-20 118C94 99 126 165 222 172S396 125 483 22M-20 147C90 126 131 196 221 203S407 155 516 21"/><!-- Curve the contours across the upper half of the illustration. -->
+        <path d="M-15 247c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17M-15 276c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17M-15 305c113-48 135 4 220 12s145-37 192-13 51 104 131 119 114-8 142-17"/><!-- Add another set of curves below the lake. -->
+    </g><!-- End the contour group before adding the coloured shapes. -->
+    <path d="M662 75c-98 15-145 27-203 59s-93 29-140 33c-40 4-64 30-49 48 16 19 58 13 104 9 50-3 107 15 161 5 49-9 91-26 127-39z" fill="#6fa9a4"/><!-- Fill the shape that represents the lake. -->
+    <path d="M-10 254c91-11 148-15 203-57 28-22 48-28 85-26" fill="none" stroke="#346c57" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 10"/><!-- Use a dashed line to suggest a path through the illustration. -->
+    <path d="M292 140a22 22 0 0 0-22 22c0 17 22 38 22 38s22-21 22-38a22 22 0 0 0-22-22z" fill="#234f3f" stroke="#fff" stroke-width="3"/><!-- Draw the marker with a light edge so it stands out. -->
+    <circle cx="292" cy="162" r="6" fill="#e9b44c"/><!-- Add a gold centre to the marker. -->
+</svg><!-- End the preview illustration. -->

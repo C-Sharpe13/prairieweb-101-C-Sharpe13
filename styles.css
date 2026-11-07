@@ -502,30 +502,30 @@ section { /* Give section links room to land. */
 } /* End of this rule. */
 
 /* Part 3: the map and weather fit one column on phones and two on larger screens. */
-.map-section-label { color: var(--color-primary); }
-.map-panels { display: grid; gap: 1rem; }
-.map-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); }
-.map-panel h3 { color: var(--color-primary-dark); font-size: 1.25rem; }
-.map-panel > :last-child { margin-bottom: 0; }
-.trail-note { margin-top: 1rem; }
+.map-section-label { color: var(--color-primary); } /* Use a readable green for the location label on a light background. */
+.map-panels { display: grid; gap: 1rem; } /* Use a grid to keep the panels lined up with room between them. */
+.map-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); } /* Let cards shrink on narrow screens and give them the site's usual padding, border, and tint. */
+.map-panel h3 { color: var(--color-primary-dark); font-size: 1.25rem; } /* Keep panel headings smaller than the main section heading. */
+.map-panel > :last-child { margin-bottom: 0; } /* Don't leave extra space below the last item in each card. */
+.trail-note { margin-top: 1rem; } /* Separate the Parks Canada note from the two tools above it. */
 
 /* Both the preview and the iframe fill the same space, so loading the map won't shift the page. */
-.map-view { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-small); background: #dae8de; }
-.map-view img, .map-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-.map-view img { object-fit: cover; }
-#map-weather [hidden] { display: none !important; }
-.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
-.map-button { padding: .55rem .9rem; border: 1px solid var(--color-primary-dark); border-radius: var(--radius-small); background: var(--color-primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.map-button:hover { background: var(--color-primary-dark); }
-.map-button:disabled { opacity: .75; cursor: wait; }
-.map-note, .map-status { font-size: .9rem; }
-.map-status { min-height: 1.5em; margin-top: .75rem; color: var(--color-primary); }
-.map-status.is-error { color: #a51d18; }
-.weather-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; }
-.weather-grid div { padding: .6rem; border-radius: var(--radius-small); background: #fff; }
-.weather-grid dt { font-size: .85rem; }
-.weather-grid dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.map-view { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-small); background: #dae8de; } /* Keep the map box at a fixed ratio and clip the preview to its rounded corners. */
+.map-view img, .map-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; } /* Stretch either the picture or iframe to fill that box without a border. */
+.map-view img { object-fit: cover; } /* Crop the illustration rather than squeezing it to fit. */
+#map-weather [hidden] { display: none !important; } /* Make sure the script's hidden state wins over layout styles. */
+.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; } /* Let the button and link wrap if they won't fit side by side. */
+.map-button { padding: .55rem .9rem; border: 1px solid var(--color-primary-dark); border-radius: var(--radius-small); background: var(--color-primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; } /* Make the controls easy to tap and use the same green as the rest of the site. */
+.map-button:hover { background: var(--color-primary-dark); } /* Darken the button when someone points at it. */
+.map-button:disabled { opacity: .75; cursor: wait; } /* Show that a request is in progress while the button is disabled. */
+.map-note, .map-status { font-size: .9rem; } /* Keep supporting notes a little smaller than the main text. */
+.map-status { min-height: 1.5em; margin-top: .75rem; color: var(--color-primary); } /* Leave room for a status message even before a request starts. */
+.map-status.is-error { color: #a51d18; } /* Switch to red when a request fails. */
+.weather-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; } /* Show the four weather readings in two columns. */
+.weather-grid div { padding: .6rem; border-radius: var(--radius-small); background: #fff; } /* Give each reading its own little card. */
+.weather-grid dt { font-size: .85rem; } /* Keep labels smaller so the actual values stand out. */
+.weather-grid dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; } /* Remove the default indent and use equal-width digits to keep numbers easy to compare. */
 
-@media (min-width: 52rem) {
-    .map-panels { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
-}
+@media (min-width: 52rem) { /* Apply the next layout once there's enough room for two panels. */
+    .map-panels { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } /* Give the map a little more width than the weather panel and line up their tops. */
+} /* End the layout for wider screens. */
