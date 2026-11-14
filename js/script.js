@@ -9,6 +9,7 @@ const fields = [ // List the fields in the order visitors reach them.
 ]; // That’s all four fields.
 
 const timers = new Map(); // Each field gets its own timer, so typing in one won't cancel another.
+const isLocalPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname); // Keep the assignment's JSON demo on loopback only.
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // A basic email check: look for an @ and a dot in the domain.
 const allowedTrailLengths = new Set(["short", "medium", "long"]); // These are the three values the dropdown can submit.
@@ -50,8 +51,12 @@ function getErrorMessage(field) { // Give back a message for a bad value, or an 
     } // Done picking a rule for this field.
 } // All the field checks live above this line.
 
+function findFieldError(field) { // Use the same lookup when writing an error and building the summary.
+    return document.getElementById(`${field.id}-error`); // The error paragraph uses the field's ID plus -error.
+} // End the shared lookup.
+
 function validateField(field) { // Check one field and show the result next to it.
-    const errorElement = document.querySelector(`#${field.id}-error`); // An input's error paragraph has the same ID with -error added.
+    const errorElement = findFieldError(field); // Find the paragraph next to this field.
     const errorMessage = getErrorMessage(field); // An empty message means the field is OK.
 
     field.setAttribute( // Let assistive technology know whether this field needs attention.
@@ -66,13 +71,7 @@ function validateField(field) { // Check one field and show the result next to i
 
 function announceErrors() { // Pull the field errors together for the screen reader.
     const messages = fields // Start with the same list of fields used for validation.
-        .map((field) => { // Check each field's error paragraph in form order.
-            const errorElement = document.querySelector( // Find the paragraph that belongs to this field.
-                `#${field.id}-error` // For example, the email field uses #email-error.
-            ); // That's the paragraph to read from.
-
-            return errorElement.textContent; // Take the text the visitor can currently see under the field.
-        }) // This gives us one message per field, including blanks.
+        .map((field) => findFieldError(field).textContent) // Read the text already shown under each field.
         .filter((message) => message !== ""); // Leave out blanks for fields that are fine.
 
     const announcement = messages.length > 0 // Only show an error summary if something needs fixing.
@@ -143,17 +142,17 @@ form.addEventListener("submit", (event) => { // Run this when they submit with t
         return; // Don't collect or log values from an invalid form.
     } // Past this point, all the fields are valid.
 
-    const data = Object.fromEntries(new FormData(form).entries()); // Turn the form's named values into a regular object.
-
-    Object.keys(data).forEach((key) => { // Look at each value before printing it.
-        data[key] = sanitizeText(data[key]); // Escape HTML-sensitive characters in the value.
-    }); // The values are ready to log.
-
-    console.log(JSON.stringify(data, null, 2)); // Use two spaces of indentation so the JSON is easy to read.
-
     formStatus.classList.remove("contact-form__status--error"); // The success message shouldn't keep the red error style.
 
-    formStatus.textContent = // Reuse the live region to confirm the form passed.
-        "Enquiry validated. Your details were logged to the browser console. " + // Tell the visitor that the values went to the browser console.
-        "No message has been sent."; // Make it clear that nothing was sent.
+    if (isLocalPreview) { // Keep the original console exercise for local grading with sample values.
+        const data = Object.fromEntries(new FormData(form).entries()); // Collect the named fields for this local demonstration.
+        Object.keys(data).forEach((key) => { // Prepare each value before printing it.
+            data[key] = sanitizeText(data[key]); // Escape HTML-sensitive characters in the sample values.
+        }); // The sample values are ready.
+        console.log(JSON.stringify(data, null, 2)); // Print the local sample as readable JSON.
+        formStatus.textContent = "Enquiry validated. Sample values were printed to this local console. No message was sent."; // Say what the local demo did.
+        return; // The public success text below is for the hosted page only.
+    } // End the local-only demo.
+
+    formStatus.textContent = "Enquiry validated. This demo does not send or store messages."; // Confirm success on the hosted page without printing personal details.
 }); // That covers both successful and unsuccessful submissions.

@@ -6,7 +6,8 @@
 :root { /* Keep the site colours and sizes in one place. */
     --color-primary: #234f3f; /* Main green used for links and the header. */
     --color-primary-dark: #17382d; /* Darker green used for headings and the footer. */
-    --color-accent: #e9b44c; /* Gold accent used for highlights and focus rings. */
+    --color-accent: #e9b44c; /* Use bright gold for highlights on dark backgrounds. */
+    --color-focus: #805a0c; /* Use a darker gold ring that stands out on light backgrounds. */
     --color-background: #ffffff; /* White page and card background. */
     --color-surface: #f2f6f3; /* Light green surface used for alternate sections. */
     --color-text: #25302b; /* Default dark text colour. */
@@ -40,9 +41,11 @@ input:focus-visible, /* Show keyboard focus on inputs. */
 select:focus-visible, /* Show keyboard focus on dropdowns. */
 textarea:focus-visible, /* Show keyboard focus on text areas. */
 summary:focus-visible { /* Show keyboard focus on FAQ questions. */
-    outline: 0.2rem solid var(--color-accent); /* Give keyboard users a gold outline to follow. */
+    outline: 0.2rem solid var(--color-focus); /* Give keyboard users a visible outline on light sections. */
     outline-offset: 0.2rem; /* Keep the outline from touching the element. */
 } /* End of this rule. */
+
+.site-header :focus-visible { outline-color: var(--color-accent); } /* The lighter ring is easier to see on the dark header. */
 
 section { /* Give section links room to land. */
     scroll-margin-top: 2rem; /* Leave a little room above the section after scrolling. */
@@ -502,7 +505,7 @@ section { /* Give section links room to land. */
 } /* End of this rule. */
 
 /* Part 3: the map and weather fit one column on phones and two on larger screens. */
-.map-section-label { color: var(--color-primary); } /* Use a readable green for the location label on a light background. */
+.content-section .section-label { color: var(--color-primary); } /* Use readable green for every label on a light section. */
 .map-panels { display: grid; gap: 1rem; } /* Use a grid to keep the panels lined up with room between them. */
 .map-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); } /* Let cards shrink on narrow screens and give them the site's usual padding, border, and tint. */
 .map-panel h3 { color: var(--color-primary-dark); font-size: 1.25rem; } /* Keep panel headings smaller than the main section heading. */
@@ -529,3 +532,8 @@ section { /* Give section links room to land. */
 @media (min-width: 52rem) { /* Apply the next layout once there's enough room for two panels. */
     .map-panels { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } /* Give the map a little more width than the weather panel and line up their tops. */
 } /* End the layout for wider screens. */
+
+/* Give key controls room for a finger tap without changing the reading order. */
+.site-nav__brand, .site-nav__link, .trail-card__link, .hero__button, .map-actions > a { display: inline-flex; align-items: center; min-block-size: 44px; } /* Keep link text centred in a taller tap area. */
+.site-nav__link { min-inline-size: 44px; justify-content: center; } /* Even a short label like FAQ gets a wide enough tap area. */
+.contact-form__input, .contact-form__button, .map-button, .faq__question { min-block-size: 44px; } /* Use the same minimum height for fields, buttons, and FAQ questions. */

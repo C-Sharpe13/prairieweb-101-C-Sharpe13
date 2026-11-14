@@ -42,13 +42,7 @@ weatherUrl.search = new URLSearchParams({ // Build the query without joining URL
 
 const formatNumber = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }); // Show at most one decimal place using Canadian English formatting.
 
-weatherButton.hidden = false; // Show the weather button once its click can be handled.
-weatherButton.addEventListener("click", async () => { // Wait for a click before contacting the weather service.
-    weatherButton.disabled = true; // Don't start a second request while this one is running.
-    weatherResult.hidden = true; // Hide old values so they don't look like the latest result.
-    weatherStatus.classList.remove("is-error"); // Clear the red styling from any previous error.
-    weatherStatus.textContent = "Checking weather for Lake Minnewanka…"; // Let the visitor know we're waiting for the weather service.
-
+async function fetchCurrentWeather() { // Keep network and data checks separate from the page updates.
     const controller = new AbortController(); // Give the request a way to be cancelled.
     const timeout = setTimeout(() => controller.abort(), 8000); // Give up after eight seconds instead of waiting indefinitely.
 
@@ -65,7 +59,21 @@ weatherButton.addEventListener("click", async () => { // Wait for a click before
         const hasNumbers = weatherFields.every(({ key }) => Number.isFinite(current?.[key])); // Check that every value we show is a finite number.
         const hasTime = typeof current?.time === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(current.time); // Expect a timestamp with the date, hour, and minute.
         if (!hasNumbers || !hasTime) throw new Error("Weather data was incomplete."); // Use the fallback if anything we need is missing or invalid.
+        return current; // Hand the button handler only the readings it can display.
+    } finally { // Release the timer for both successful and failed requests.
+        clearTimeout(timeout); // Don't let a finished request's timeout fire later.
+    } // The network request is done.
+} // End the weather fetch helper.
 
+weatherButton.hidden = false; // Show the weather button once its click can be handled.
+weatherButton.addEventListener("click", async () => { // Wait for a click before contacting the weather service.
+    weatherButton.disabled = true; // Don't start a second request while this one is running.
+    weatherResult.hidden = true; // Hide old values so they don't look like the latest result.
+    weatherStatus.classList.remove("is-error"); // Clear the red styling from any previous error.
+    weatherStatus.textContent = "Checking weather for Lake Minnewanka…"; // Let the visitor know we're waiting for the weather service.
+
+    try { // Only show the cards if the fetch helper returns usable data.
+        const current = await fetchCurrentWeather(); // Get the four validated readings and the model time.
         for (const { key, element, unit } of weatherFields) { // Fill in the cards only after all four values pass the check.
             element.textContent = formatNumber.format(current[key]) + " " + unit; // Put the number and unit on the page as plain text.
         } // All four cards now have a value.
@@ -78,7 +86,6 @@ weatherButton.addEventListener("click", async () => { // Wait for a click before
         weatherStatus.classList.add("is-error"); // Use the red error style to make the fallback easy to spot.
         weatherStatus.textContent = "Live weather is unavailable right now. Try again or use the official Banff forecast link below."; // Offer a retry and point to the forecast link that's already on the page.
     } finally { // Do this cleanup whether or not the request worked.
-        clearTimeout(timeout); // Cancel the timeout so it doesn't fire after the request is done.
         weatherButton.disabled = false; // Let the visitor ask for the weather again.
     } // Cleanup is finished.
 }); // End the weather button handler.

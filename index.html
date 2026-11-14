@@ -54,9 +54,9 @@
 
     <title>Explore Alberta Trails | Map &amp; Live Weather</title><!-- This is the title visitors see on the browser tab. -->
 
-    <link rel="stylesheet" href="bootstrap.used.min.css"><!-- Keep only the Bootstrap rules this page uses. -->
+    <link rel="stylesheet" href="bootstrap.used.min.css?v=d3ff9faffca9"><!-- Use the trimmed local Bootstrap file; the revision gives updated CSS a fresh URL. -->
 
-    <link rel="stylesheet" href="styles.css"><!-- Our stylesheet comes last so its rules can override Bootstrap's. -->
+    <link rel="stylesheet" href="styles.css?v=af2bf753183a"><!-- Load our styles after Bootstrap and give changed styles a fresh URL. -->
 </head><!-- End the head. -->
 
 <body><!-- Everything visitors see goes in the body. -->
@@ -126,7 +126,7 @@
         </section><!-- End the section. -->
     </header><!-- End the header. -->
 
-    <main id="main-content"><!-- The skip link brings keyboard users here. -->
+    <main id="main-content" tabindex="-1"><!-- The skip link can move focus here without adding a tab stop. -->
         <!-- Each section uses its visible heading as its accessible name. -->
         <!-- Introduce the organization and its purpose.
              class: These classes give the element its look and layout.
@@ -282,7 +282,7 @@
 
         <section class="content-section content-section--light" id="map-weather" aria-labelledby="map-weather-heading"><!-- Give Map & Weather its own section and a place the menu can jump to. -->
             <div class="container"><!-- Keep this section lined up with the rest of the page. -->
-                <p class="section-label map-section-label">Banff National Park · Alberta</p><!-- Tell visitors which park and province the map covers. -->
+                <p class="section-label">Banff National Park · Alberta</p><!-- Tell visitors which park and province the map covers. -->
                 <h2 class="section-heading" id="map-weather-heading">Trailhead Map &amp; Live Weather</h2><!-- This heading also names the section for screen readers. -->
                 <p class="section-introduction">Find the Lake Minnewanka Day-use Area, the starting point for the Stewart Canyon trail. Check the map and current weather estimates before you leave.</p><!-- Say which trailhead the tools cover and why someone might use them. -->
 
@@ -291,7 +291,7 @@
                         <h3 id="map-heading">Lake Minnewanka trailhead map</h3><!-- Name the map so visitors know which trailhead they're looking at. -->
                         <p>The day-use area is on Lake Minnewanka Road, about 10 km northeast of downtown Banff.</p><!-- Give directions even before the map is loaded. -->
                         <div class="map-view" id="map-view"><!-- Reserve the same space for the preview and the live map. -->
-                            <img id="map-preview" src="images/minnewanka-preview.svg" width="640" height="400" loading="lazy" decoding="async" alt=""><!-- Show a small local illustration while the live map is off. It needs no alt text because it's decorative. -->
+                            <img id="map-preview" src="images/minnewanka-preview.svg?v=c0ab72d5f2f8" width="640" height="400" loading="lazy" decoding="async" alt=""><!-- Show a decorative local preview until the map is on. The revision keeps old images from being reused. -->
                             <!-- Nothing is requested from OpenStreetMap until this template is inserted. -->
                             <template id="map-template"><!-- Keep the iframe in a template so it won't load until someone clicks. -->
                                 <!-- The map-frame class fits the iframe into the preview box.
@@ -395,6 +395,7 @@
                     <p class="contact-form__instructions" id="required-note"><!-- Tell visitors what the stars on the labels mean. -->
                         All fields are required. Required fields are marked with *.<!-- Explain which fields are required and what the asterisk means. -->
                     </p><!-- End of this paragraph. -->
+                    <p class="contact-form__instructions">This is a demo form. Use sample details; no enquiry is sent.</p><!-- Explain what happens before anyone enters their details. -->
 
                     <!-- Use one place for both the error summary and the success message.
                          class: These classes give the element its look and layout.
@@ -613,7 +614,7 @@
             </p><!-- End of this paragraph. -->
         </div><!-- End of this group. -->
     </footer><!-- End the footer. -->
-    <script type="module" src="js/script.js"></script><!-- Load the script that checks the form and logs valid submissions. -->
-    <script type="module" src="js/map.js"></script><!-- Load the map and weather controls. -->
+    <script type="module" src="js/script.js?v=da9104b4bf8d"></script><!-- Load the current enquiry form script; only the local demo logs sample values. -->
+    <script type="module" src="js/map.js?v=9faa8b30c5d5"></script><!-- Load the current script for the map and weather controls. -->
 </body><!-- End the body. -->
 </html><!-- End the html. -->
