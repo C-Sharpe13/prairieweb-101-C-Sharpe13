@@ -30,4 +30,4 @@ There is no build step or API key. OpenStreetMap and Open-Meteo need an internet
 
 ## AI usage
 
-AI was used to create website code and visual assets, including the SVG map preview. Humans reviewed the code and visuals and added langthy comments. The live map and weather data come from OpenStreetMap and Open-Meteo, respectively.
+AI was used to create website code and visual assets, including the SVG map preview. Humans reviewed the code and visuals and added lengthy comments. The live map and weather data come from OpenStreetMap and Open-Meteo, respectively.
