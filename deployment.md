@@ -1,7 +1,5 @@
 # Part 4 deployment checklist
 
-**Status: local only.** No GitHub settings, branch contents, or deployments were changed remotely. The repository owner will review, push, and publish, then record the live checks below.
-
 ## Publish from the private repository
 
 1. Review the local diff and [troubleshooting results](troubleshoot_log.md). Confirm the repository is private, named prairieweb-101-C-Sharpe13, and has the instructor as its only collaborator. Confirm private-repository Pages eligibility under your plan or school organization. [GitHub Free does not provide Pages for private repositories](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). If unavailable, ask your instructor about the supported plan or organization; don't make the source public as a workaround.
