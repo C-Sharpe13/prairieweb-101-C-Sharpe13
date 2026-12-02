@@ -12,7 +12,7 @@ Check **Application → Cookies** before and after using the form, map, and weat
 
 Run Lighthouse Mobile on the published URL after each release and at least quarterly, with the map and weather unloaded for a like-for-like initial-load comparison. Record performance, SEO, LCP, and CLS with the release commit. Investigate either score below **90**, a sustained drop from the previous release, or repeat console and provider failures. Use Pages deployment history and manual checks rather than adding visitor tracking by default.
 
-Each quarter, check the Pages HTTPS configuration, OpenStreetMap and Open-Meteo endpoints, attribution, privacy terms, fallback links, and browser behaviour. Review the pinned Bootstrap version and its advisories. If it needs updating, regenerate the pruned subset, keep its license, and test navigation, buttons, and form styling. Update the revision URL of every changed CSS, JavaScript, or image file, then confirm Pages serves the new HTML and asset URLs.
+Each quarter, check the Pages HTTPS configuration, OpenStreetMap and Open-Meteo endpoints, attribution, privacy terms, fallback links, and Chrome/Edge behaviour. Review the pinned Bootstrap version and its advisories. If it needs updating, regenerate the pruned subset, keep its license, and retest the layout. After source changes, regenerate compact CSS/JS copies using the README commands. Update every changed asset's revision, then confirm Pages serves matching HTML and assets. Check canonical metadata against the live URL.
 
 ## Rollback and next improvements
 

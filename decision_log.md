@@ -2,22 +2,26 @@
 
 ## Map and weather
 
-I added the map and weather to the existing page so visitors can go from Trails to Map & Weather to the enquiry form without leaving the page. The location is Lake Minnewanka Day-use Area, the Stewart Canyon trailhead in [Banff National Park](https://parks.canada.ca/pn-np/ab/banff/activ/randonnee-hiking).
+The single page includes Lake Minnewanka Day-use Area, the Stewart Canyon trailhead in [Banff National Park](https://parks.canada.ca/pn-np/ab/banff/activ/randonnee-hiking). Other trail cards are labelled fictional examples.
 
-[OpenStreetMap's export viewer](https://wiki.openstreetmap.org/wiki/Export_tab) shows the trailhead without an API key. The [Open-Meteo forecast API](https://open-meteo.com/en/docs) supplies current model estimates for temperature, apparent temperature, wind, and precipitation at the same coordinates. Fetch checks the HTTP response and data, times out after eight seconds, and offers a retry and an official Banff forecast link if it fails.
+[OpenStreetMap's export viewer](https://wiki.openstreetmap.org/wiki/Export_tab) needs no API key. [Open-Meteo](https://open-meteo.com/en/docs) supplies four current weather estimates at fixed trailhead coordinates. Fetch checks status, numbers and timestamp format, cancels after eight seconds, and provides a retry and official forecast link. Disabling the button during a request prevents simultaneous duplicates. This educational demo uses the free non-commercial API; commercial reuse needs a separate terms review.
 
-## Privacy
+## Privacy and licensing
 
-Neither service loads until the visitor chooses it. The map uses the dedicated export URL with only bounds, layer, and marker parameters. OpenStreetMap doesn't offer a separate no-cookie URL; the opt-in iframe adds lazy loading, a no-referrer policy, and a sandbox allowing scripts only. Popups, form submission, and top-level navigation remain restricted. The page also sets its referrer policy to no-referrer. The weather fetch omits credentials and sends fixed trailhead coordinates, never the visitor's location or enquiry data. CSP limits external frames to the map endpoint and external connections to the forecast endpoint.
+Neither provider loads until selected. OSM has no separate no-cookie URL. Its dedicated export URL uses only map parameters. The responsive iframe uses lazy loading, no-referrer and sandbox="allow-scripts allow-same-origin". The cross-origin viewer keeps its own origin so tile requests carry the OSM referrer required by the [tile policy](https://operations.osmfoundation.org/policies/tiles/); it cannot access this site's DOM. Forms, popups and top-level navigation remain blocked. This allows more provider storage capability than an opaque sandbox and is disclosed.
 
-After opt-in, [OpenStreetMap and its delivery providers](https://osmfoundation.org/wiki/Privacy_Policy) can still receive IP and device information and log map requests. The sandbox doesn't guarantee cookie-free requests. [Open-Meteo](https://open-meteo.com/en/terms) may log IP addresses and requested coordinates. Both sources are credited on the page.
+The page's no-referrer policy hides its URL. Weather requests omit credentials and send neither visitor location nor form details. CSP restricts external frames and connections to the chosen endpoints. Visible notices link both providers' privacy policies: IP/browser information and requests may still be logged, and the map may use cookies. GitHub Pages also logs visitor IP addresses for security. There are no first-party cookies or analytics.
+
+OSM contributors are credited through its copyright link. Open-Meteo has a linked CC BY 4.0 credit and a rounding notice. Bootstrap's MIT notice is preserved.
 
 ## Performance
 
-PurgeCSS 8.0.0 filtered Bootstrap 5.3.8 against the page's HTML. The local MIT-licensed subset is 11,928 bytes versus 232,111 bytes for the original minified CSS (about 95% smaller, before compression). The hero is a CSS gradient, so there was no raster image to convert. A small responsive SVG previews the map; the preview and iframe share an aspect ratio to avoid layout shift.
+Bootstrap 5.3.9's subset is 12,188 bytes versus 232,360 bytes for full CSS, about 95% smaller. PurgeCSS 8.0.0 removes unused selectors; CleanCSS and Terser generate compact runtime files while commented sources remain readable. Modules defer execution. System fonts require no downloads.
 
-Lighthouse 13.6.0, Mobile, serving the main folder as the site root over local HTTP, initial load before opt-in: **100 Performance / 100 SEO** in all three runs. Median LCP was 1.35 seconds and CLS was 0. The live map and weather were verified separately.
+The hero is a gradient, so no photograph needs conversion. A lazy picture uses a scalable SVG with compressed 320/640-pixel PNG srcset fallbacks. Fixed dimensions prevent layout shift. Versioned asset URLs refresh changed files.
+
+Lighthouse 13.6.0 Mobile scored 100 Performance / 100 SEO on localhost before opt-in in the original Part 3 audits and the rubric review. The original median LCP was 1.35 seconds, CLS 0. Current results are in [troubleshoot_log.md](troubleshoot_log.md); published results remain pending.
 
 ## SEO and AIO
 
-Updated the document title, meta name="description", and meta name="robots" (index, follow, max-snippet:-1). Added og:type, og:title, og:description, og:site_name, and og:locale. No AI-only meta tags were added: [Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) calls for normal SEO fundamentals. The trailhead name, route context, and source links are readable in HTML without JavaScript.
+Updated title, description and robots (index, follow, max-snippet:-1); added og:type, og:title, og:description, og:site_name, og:locale and og:url. A canonical link identifies the planned Pages URL and must match deployment. Language, charset, viewport, author and theme-color remain. [Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) requires normal SEO, not special AI-only metatags. Headings and source information remain readable without JavaScript.

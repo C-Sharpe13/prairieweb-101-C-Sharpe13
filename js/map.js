@@ -1,7 +1,7 @@
 const mapButton = document.querySelector("#map-toggle"); // Grab the button that opens or hides the map.
 const mapTemplate = document.querySelector("#map-template"); // Find the stored iframe. A template won't load it yet.
 const mapView = document.querySelector("#map-view"); // This box holds either the preview or the live map.
-const mapPreview = document.querySelector("#map-preview"); // Find the illustration we show before the map opens.
+const mapPreview = document.querySelector("#map-preview"); // Find the picture wrapper so its SVG and PNG choices can be hidden together.
 
 mapButton.hidden = false; // Show the button now that the script can handle a click.
 mapButton.addEventListener("click", () => { // Let the visitor choose when the map makes its first request.
@@ -24,7 +24,7 @@ mapButton.addEventListener("click", () => { // Let the visitor choose when the m
 const weatherButton = document.querySelector("#weather-button"); // Find the button that starts a weather request.
 const weatherStatus = document.querySelector("#weather-status"); // This line on the page tells visitors how the request is going.
 const weatherResult = document.querySelector("#weather-result"); // Keep the result panel hidden until there's data to show.
-const weatherTime = document.querySelector("#weather-time"); // Find the spot where we'll show the model's local time.
+const weatherTime = document.querySelector("#weather-time"); // Find the empty span that will hold the model's time element.
 const weatherFields = [ // Match each API field with its place on the page and its unit.
     { key: "temperature_2m", element: document.querySelector("#temperature"), unit: "°C" }, // Put the model's air temperature in the Temperature card.
     { key: "apparent_temperature", element: document.querySelector("#apparent-temperature"), unit: "°C" }, // Show how warm or cold it feels in a separate card.
@@ -59,7 +59,7 @@ async function fetchCurrentWeather() { // Keep network and data checks separate 
         const hasNumbers = weatherFields.every(({ key }) => Number.isFinite(current?.[key])); // Check that every value we show is a finite number.
         const hasTime = typeof current?.time === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(current.time); // Expect a timestamp with the date, hour, and minute.
         if (!hasNumbers || !hasTime) throw new Error("Weather data was incomplete."); // Use the fallback if anything we need is missing or invalid.
-        return current; // Hand the button handler only the readings it can display.
+        return current; // Give the button handler the current data after checking the values it needs.
     } finally { // Release the timer for both successful and failed requests.
         clearTimeout(timeout); // Don't let a finished request's timeout fire later.
     } // The network request is done.
@@ -78,8 +78,10 @@ weatherButton.addEventListener("click", async () => { // Wait for a click before
             element.textContent = formatNumber.format(current[key]) + " " + unit; // Put the number and unit on the page as plain text.
         } // All four cards now have a value.
 
-        weatherTime.dateTime = current.time; // Keep the original timestamp in the machine-readable attribute.
-        weatherTime.textContent = current.time.replace("T", " "); // Use a space instead of the T so the time is easier to read.
+        const modelTime = document.createElement("time"); // Create the semantic time element once we have a real timestamp.
+        modelTime.dateTime = current.time; // Keep the original timestamp in the machine-readable attribute.
+        modelTime.textContent = current.time.replace("T", " "); // Use a space instead of the T so the time is easier to read.
+        weatherTime.replaceChildren(modelTime); // Replace the old timestamp in one update, without interpreting HTML.
         weatherResult.hidden = false; // Show the weather cards now that they're ready.
         weatherStatus.textContent = "Weather estimates are ready."; // Update the status so visitors know the request succeeded.
     } catch { // Come here if the request times out, fails, or returns incomplete data.

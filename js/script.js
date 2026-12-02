@@ -1,5 +1,6 @@
 const form = document.querySelector("#enquiry-form"); // Grab the form so we can handle typing and submission.
 const formStatus = document.querySelector("#form-status"); // This is where the form shows errors or confirms success.
+const submitButton = form.querySelector('[type="submit"]'); // Keep the demo disabled until its submit handler is ready.
 
 const fields = [ // List the fields in the order visitors reach them.
     document.querySelector("#name"), // The visitor's name.
@@ -9,7 +10,7 @@ const fields = [ // List the fields in the order visitors reach them.
 ]; // That’s all four fields.
 
 const timers = new Map(); // Each field gets its own timer, so typing in one won't cancel another.
-const isLocalPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname); // Keep the assignment's JSON demo on loopback only.
+const isLocalPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname); // Print sample JSON only when the page is served from this computer's local address.
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // A basic email check: look for an @ and a dot in the domain.
 const allowedTrailLengths = new Set(["short", "medium", "long"]); // These are the three values the dropdown can submit.
@@ -97,7 +98,7 @@ function sanitizeText(value) { // Escape characters for this demo's output. This
         "'": "&#39;" // Escape a single quote.
     }; // That's the full set of replacements used here.
 
-    return String(value) // Treat the submitted value as text.
+    return String(value) // Turn the submitted value into text before trimming and escaping it.
         .trim() // Drop extra spaces at either end.
         .replace(/[&<>"']/g, (character) => entities[character]); // Swap in the matching entity wherever a special character appears.
 } // Return the cleaned-up text for logging.
@@ -156,3 +157,4 @@ form.addEventListener("submit", (event) => { // Run this when they submit with t
 
     formStatus.textContent = "Enquiry validated. This demo does not send or store messages."; // Confirm success on the hosted page without printing personal details.
 }); // That covers both successful and unsuccessful submissions.
+submitButton.disabled = false; // The listener is ready, so visitors can now try the form.

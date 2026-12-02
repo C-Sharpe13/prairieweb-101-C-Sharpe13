@@ -45,7 +45,9 @@ summary:focus-visible { /* Show keyboard focus on FAQ questions. */
     outline-offset: 0.2rem; /* Keep the outline from touching the element. */
 } /* End of this rule. */
 
-.site-header :focus-visible { outline-color: var(--color-accent); } /* The lighter ring is easier to see on the dark header. */
+.site-header :focus-visible { /* Adjust the focus ring for controls in the dark header. */
+    outline-color: var(--color-accent); /* Use gold so the ring stands out against the green. */
+} /* Finish the header focus rule. */
 
 section { /* Give section links room to land. */
     scroll-margin-top: 2rem; /* Leave a little room above the section after scrolling. */
@@ -306,8 +308,30 @@ section { /* Give section links room to land. */
 } /* End of this rule. */
 
 .contact-form__input { /* Style input and dropdown borders. */
-    border-color: #859b90; /* Make the form control border easier to see. */
+    border-color: #52635b; /* Keep the control boundary clearly visible against the light form background. */
 } /* End of this rule. */
+
+.contact-form__fields { /* Keep each named group of form fields tidy. */
+    min-width: 0; /* Let the group shrink to fit a narrow phone screen. */
+    margin: 0 0 1rem; /* Leave space below the group, with no other outer margin. */
+    padding: 0; /* Use the spacing around the individual fields instead of extra inner space. */
+    border: 0; /* Remove the browser's default fieldset border. */
+} /* Finish the field group styling. */
+
+.contact-form__legend { /* Style the visible name at the start of each group. */
+    float: none; /* Keep the legend in the normal flow above its fields. */
+    width: 100%; /* Let the group name use the available width. */
+    padding: 0; /* Remove the legend's default inner spacing. */
+    margin-bottom: .75rem; /* Separate the group name from its first field. */
+    font-size: 1.1rem; /* Make the group name slightly larger than the field labels. */
+    font-weight: 700; /* Use bold text so the group name is easy to find. */
+} /* Finish the legend styling. */
+
+.site-disclosure { /* Set the student-project note apart from the About text. */
+    padding: 1rem; /* Leave room around the explanation. */
+    border-left: .25rem solid var(--color-primary); /* Add a green stripe beside the note. */
+    background: var(--color-surface); /* Use the same pale green as the other panels. */
+} /* Finish the project note. */
 
 .contact-form__button { /* Size the submit button. */
     width: 100%; /* Make the button easier to tap by using the full form width. */
@@ -505,35 +529,161 @@ section { /* Give section links room to land. */
 } /* End of this rule. */
 
 /* Part 3: the map and weather fit one column on phones and two on larger screens. */
-.content-section .section-label { color: var(--color-primary); } /* Use readable green for every label on a light section. */
-.map-panels { display: grid; gap: 1rem; } /* Use a grid to keep the panels lined up with room between them. */
-.map-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); } /* Let cards shrink on narrow screens and give them the site's usual padding, border, and tint. */
-.map-panel h3 { color: var(--color-primary-dark); font-size: 1.25rem; } /* Keep panel headings smaller than the main section heading. */
-.map-panel > :last-child { margin-bottom: 0; } /* Don't leave extra space below the last item in each card. */
-.trail-note { margin-top: 1rem; } /* Separate the Parks Canada note from the two tools above it. */
+.content-section .section-label { /* Adjust section labels where the background is light. */
+    color: var(--color-primary); /* Dark green is easier to read here than the hero's gold. */
+} /* Finish the section label colour. */
+
+.map-panels { /* Arrange the map and weather cards together. */
+    display: grid; /* Start with one card per row; a wider-screen rule adds a second column. */
+    gap: 1rem; /* Leave space between the cards. */
+} /* Finish the small-screen panel layout. */
+
+.map-panel { /* Give each map or weather card the same basic look. */
+    min-width: 0; /* Let long content shrink inside the grid instead of widening the page. */
+    padding: clamp(1rem, 3vw, 1.5rem); /* Grow the inner space with the screen, within these limits. */
+    border: 1px solid var(--color-border); /* Draw a thin outline around the card. */
+    border-radius: var(--radius-large); /* Match the rounded corners used elsewhere on the site. */
+    background: var(--color-surface); /* Give the card a pale green background. */
+} /* Finish the shared panel styling. */
+
+.map-panel h3 { /* Style the headings inside the map and weather cards. */
+    color: var(--color-primary-dark); /* Use dark green for a clear heading. */
+    font-size: 1.25rem; /* Keep these headings smaller than the section heading. */
+} /* Finish the panel heading rule. */
+
+.map-panel > :last-child { /* Adjust the final item directly inside each card. */
+    margin-bottom: 0; /* Avoid adding extra space below the last item. */
+} /* Finish the final-item spacing. */
+
+.trail-note { /* Position the Parks Canada reminder below the tools. */
+    margin-top: 1rem; /* Leave a gap above the reminder. */
+} /* Finish the trail reminder spacing. */
 
 /* Both the preview and the iframe fill the same space, so loading the map won't shift the page. */
-.map-view { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-small); background: #dae8de; } /* Keep the map box at a fixed ratio and clip the preview to its rounded corners. */
-.map-view img, .map-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; } /* Stretch either the picture or iframe to fill that box without a border. */
-.map-view img { object-fit: cover; } /* Crop the illustration rather than squeezing it to fit. */
-#map-weather [hidden] { display: none !important; } /* Make sure the script's hidden state wins over layout styles. */
-.map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; } /* Let the button and link wrap if they won't fit side by side. */
-.map-button { padding: .55rem .9rem; border: 1px solid var(--color-primary-dark); border-radius: var(--radius-small); background: var(--color-primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; } /* Make the controls easy to tap and use the same green as the rest of the site. */
-.map-button:hover { background: var(--color-primary-dark); } /* Darken the button when someone points at it. */
-.map-button:disabled { opacity: .75; cursor: wait; } /* Show that a request is in progress while the button is disabled. */
-.map-note, .map-status { font-size: .9rem; } /* Keep supporting notes a little smaller than the main text. */
-.map-status { min-height: 1.5em; margin-top: .75rem; color: var(--color-primary); } /* Leave room for a status message even before a request starts. */
-.map-status.is-error { color: #a51d18; } /* Switch to red when a request fails. */
-.weather-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; } /* Show the four weather readings in two columns. */
-.weather-grid div { padding: .6rem; border-radius: var(--radius-small); background: #fff; } /* Give each reading its own little card. */
-.weather-grid dt { font-size: .85rem; } /* Keep labels smaller so the actual values stand out. */
-.weather-grid dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; } /* Remove the default indent and use equal-width digits to keep numbers easy to compare. */
+.map-view { /* Reserve a box for either the preview or the live map. */
+    position: relative; /* Use this box as the reference for the image and iframe positions. */
+    aspect-ratio: 8 / 5; /* Keep the same width-to-height ratio while the box resizes. */
+    overflow: hidden; /* Clip anything that extends past the rounded edges. */
+    border-radius: var(--radius-small); /* Soften the map's corners. */
+    background: #dae8de; /* Show a pale green background while the content loads. */
+} /* Finish the map container. */
+
+.map-view picture { /* Size the wrapper around the preview image choices. */
+    display: block; /* Give the picture a normal rectangular box. */
+    width: 100%; /* Fill the map container from left to right. */
+    height: 100%; /* Fill its reserved height as well. */
+} /* Finish the picture wrapper. */
+
+.map-view img, /* Apply the same sizing to the preview image. */
+.map-frame { /* Apply it to the live iframe too. */
+    position: absolute; /* Place the image or iframe inside the reserved map box. */
+    inset: 0; /* Anchor it to all four edges of that box. */
+    display: block; /* Avoid the extra baseline spacing of an inline image. */
+    width: 100%; /* Match the container's width. */
+    height: 100%; /* Match the container's height. */
+    border: 0; /* Remove the iframe's default border. */
+} /* Finish the shared image and iframe sizing. */
+
+.map-view img { /* Control how the preview fills the reserved space. */
+    object-fit: cover; /* Keep its proportions and crop any excess instead of stretching it. */
+} /* Finish the preview fit. */
+
+#map-weather [hidden] { /* Respect the visibility changes made by the map script. */
+    display: none !important; /* Override display rules when an element has the hidden attribute. */
+} /* Finish the hidden-state rule. */
+
+.map-actions { /* Keep the map button and fallback link together. */
+    display: flex; /* Arrange the controls in a row when space allows. */
+    flex-wrap: wrap; /* Move a control onto a new line when the row is full. */
+    align-items: center; /* Align the controls through their vertical centres. */
+    gap: .6rem 1rem; /* Leave a smaller gap between rows and a wider gap between controls. */
+    margin-top: 1rem; /* Separate the controls from the map above them. */
+} /* Finish the map controls layout. */
+
+.map-button { /* Give the map and weather buttons a consistent look. */
+    padding: .55rem .9rem; /* Leave comfortable space around the button text. */
+    border: 1px solid var(--color-primary-dark); /* Outline the button in dark green. */
+    border-radius: var(--radius-small); /* Match the site's smaller rounded corners. */
+    background: var(--color-primary); /* Fill the button with the main green. */
+    color: #fff; /* Use white text against the dark background. */
+    font: inherit; /* Use the page's font and size instead of the browser's button defaults. */
+    font-weight: 700; /* Make the button label bold. */
+    cursor: pointer; /* Show the hand cursor over an available button. */
+} /* Finish the shared button style. */
+
+.map-button:hover { /* Respond when the pointer is over a button. */
+    background: var(--color-primary-dark); /* Darken the background to show the hover state. */
+} /* Finish the button hover rule. */
+
+.map-button:disabled { /* Show when the weather button is waiting for a response. */
+    opacity: .75; /* Make the unavailable button slightly faded. */
+    cursor: wait; /* Use the waiting cursor while the request is running. */
+} /* Finish the disabled button state. */
+
+.map-note, /* Apply this size to the supporting notes. */
+.map-status { /* Use the same size for request feedback. */
+    font-size: .9rem; /* Keep supporting text a little smaller than the main paragraphs. */
+} /* Finish the note and status text size. */
+
+.map-status { /* Give request feedback a consistent place below the button. */
+    min-height: 1.5em; /* Reserve enough height for a short status message. */
+    margin-top: .75rem; /* Leave a gap between the button and its feedback. */
+    color: var(--color-primary); /* Use the main green for normal feedback. */
+} /* Finish the status message layout. */
+
+.map-status.is-error { /* Change the feedback colour when the request fails. */
+    color: #a51d18; /* Use the same dark red as the form errors. */
+} /* Finish the weather error state. */
+
+.weather-grid { /* Arrange the four weather readings. */
+    display: grid; /* Align the readings in rows and columns. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Use two equal columns that can shrink on phones. */
+    gap: .5rem; /* Leave a small gap between the reading cards. */
+    margin-block: 1rem; /* Separate the readings from the text above and below them. */
+} /* Finish the weather readings layout. */
+
+.weather-grid div { /* Style the small card around each reading. */
+    padding: .6rem; /* Keep the label and number away from the edges. */
+    border-radius: var(--radius-small); /* Round the corners slightly. */
+    background: #fff; /* Use white to separate each reading from the green panel. */
+} /* Finish the individual reading cards. */
+
+.weather-grid dt { /* Style the label that names each reading. */
+    font-size: .85rem; /* Make the label slightly smaller than its value. */
+} /* Finish the reading labels. */
+
+.weather-grid dd { /* Style the value below each weather label. */
+    margin: 0; /* Remove the description list's default spacing. */
+    font-weight: 750; /* Give the actual reading more visual weight. */
+    font-variant-numeric: tabular-nums; /* Use equally wide digits so the numbers line up neatly. */
+} /* Finish the reading values. */
 
 @media (min-width: 52rem) { /* Apply the next layout once there's enough room for two panels. */
-    .map-panels { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } /* Give the map a little more width than the weather panel and line up their tops. */
+    .map-panels { /* Put the cards side by side once there is enough room. */
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); /* Give the map a slightly wider column than the weather. */
+        align-items: start; /* Line up the tops without stretching the shorter card. */
+    } /* Finish the wider panel layout. */
 } /* End the layout for wider screens. */
 
 /* Give key controls room for a finger tap without changing the reading order. */
-.site-nav__brand, .site-nav__link, .trail-card__link, .hero__button, .map-actions > a { display: inline-flex; align-items: center; min-block-size: 44px; } /* Keep link text centred in a taller tap area. */
-.site-nav__link { min-inline-size: 44px; justify-content: center; } /* Even a short label like FAQ gets a wide enough tap area. */
-.contact-form__input, .contact-form__button, .map-button, .faq__question { min-block-size: 44px; } /* Use the same minimum height for fields, buttons, and FAQ questions. */
+.site-nav__brand, /* Include the link around the site name. */
+.site-nav__link, /* Include each link in the main menu. */
+.trail-card__link, /* Include the enquiry link on each trail card. */
+.hero__button, /* Include the hero's Explore trails link. */
+.map-actions > a { /* Include the fallback link beside the map button. */
+    display: inline-flex; /* Let each link keep its text width while using flex alignment. */
+    align-items: center; /* Centre the text vertically within the tap area. */
+    min-block-size: 44px; /* Keep these links at least 44 pixels tall. */
+} /* Finish the taller link targets. */
+
+.site-nav__link { /* Give short menu labels enough space for a finger. */
+    min-inline-size: 44px; /* Keep even FAQ at least 44 pixels wide. */
+    justify-content: center; /* Centre the label across that width. */
+} /* Finish the navigation tap areas. */
+
+.contact-form__input, /* Include all four form fields. */
+.contact-form__button, /* Include the form's submit button. */
+.map-button, /* Include the map and weather buttons. */
+.faq__question { /* Include each expandable FAQ question. */
+    min-block-size: 44px; /* Give these controls the same minimum tap height. */
+} /* Finish the shared control height. */
